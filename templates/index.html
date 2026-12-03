@@ -132,7 +132,7 @@
                         "name": "Is it safe to run an Island on my computer?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "The Island software only runs approved, signed Cargos, inside containers with seccomp profiles, resource limits, and network controls. It never runs code submitted by Consumers. You are still responsible for keeping the machine itself patched and secure."
+                            "text": "The Island software only runs approved Cargos, inside containers with seccomp profiles, resource limits, and network controls. It never runs code submitted by Consumers. You are still responsible for keeping the machine itself patched and secure."
                         }
                     },
                     {
@@ -287,7 +287,7 @@
                         <div class="antigrid-card antigrid-principle">
                             <canvas class="island-vignette" data-island-scene="security" aria-hidden="true"></canvas>
                             <h3 class="principle-title">Safe for both sides</h3>
-                            <p class="principle-desc">Islands only run reviewed, signed model packages inside a sandbox &mdash; never arbitrary code. You can name the region a request should run in, and see which Island ran it.</p>
+                            <p class="principle-desc">Islands only run approved model packages inside a sandbox &mdash; never arbitrary code. You can name the region a request should run in, and see which Island ran it.</p>
                         </div>
                         <div class="antigrid-card antigrid-principle">
                             <canvas class="island-vignette" data-island-scene="exchange" aria-hidden="true"></canvas>
@@ -401,7 +401,7 @@
                         </p>
 
                         <ul class="preview-list" role="list" aria-label="What Island operators get">
-                            <li>{{ check_icon | safe }}<span><strong>Only approved code.</strong> Islands run signed, reviewed Cargos in a sandbox with resource limits.</span></li>
+                            <li>{{ check_icon | safe }}<span><strong>Only approved code.</strong> Islands run approved Cargos in a sandbox with resource limits.</span></li>
                             <li>{{ check_icon | safe }}<span><strong>Your rules.</strong> Set availability hours and a per-Cargo asking price; change them anytime.</span></li>
                             <li>{{ check_icon | safe }}<span><strong>Reputation from day one.</strong> Hours of successful compute build Karma, your Island&rsquo;s public track record.</span></li>
                         </ul>
@@ -439,7 +439,7 @@
                             <li><strong>Tool calling</strong><span>In the chat with built-in tools, in the API with your own.</span></li>
                             <li><strong>Region-aware placement</strong><span>Jobs go to a capable Island in your region first, then neighbouring regions.</span></li>
                             <li><strong>Preferred regions</strong><span>Say where a Job should run, and see which Island ran it.</span></li>
-                            <li><strong>Signed, sandboxed Cargos</strong><span>Signature checks, registry allowlist, seccomp profiles, resource caps.</span></li>
+                            <li><strong>Approved, sandboxed Cargos</strong><span>Registry allowlist, seccomp profiles, resource caps.</span></li>
                             <li><strong>Cargo Registry</strong><span>Browse the approved catalog and its hardware requirements.</span></li>
                         </ul>
                     </div>
@@ -512,7 +512,7 @@
                         </details>
                         <details class="faq-item">
                             <summary>Is it safe to run an Island on my computer?</summary>
-                            <p>The Island software only runs approved, signed Cargos, inside containers with seccomp profiles, resource limits, and network controls. It never runs code submitted by Consumers. You are still responsible for keeping the machine itself patched and secure.</p>
+                            <p>The Island software only runs approved Cargos, inside containers with seccomp profiles, resource limits, and network controls. It never runs code submitted by Consumers. You are still responsible for keeping the machine itself patched and secure.</p>
                         </details>
                         <details class="faq-item">
                             <summary>Who can see my prompts?</summary>

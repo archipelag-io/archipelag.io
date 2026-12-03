@@ -4,7 +4,7 @@
 #
 # Environment variables:
 #   ARCHIPELAG_VERSION  - Version to install (default: latest)
-#   ISLAND_DIR      - Install directory (default: ~/.archipelag)
+#   ISLAND_DIR          - Install directory (default: ~/.island)
 #   SKIP_DOCKER         - Set to 1 to skip Docker setup
 
 set -e
@@ -66,24 +66,74 @@ get_latest_version() {
     fi
 }
 
+# Compare a download with the release's published SHA-256 checksum
+verify_checksum() {
+    FILE="$1"
+    NAME="$2"
+    if command -v sha256sum >/dev/null 2>&1; then
+        ACTUAL=$(sha256sum "$FILE" | awk '{print $1}')
+    elif command -v shasum >/dev/null 2>&1; then
+        ACTUAL=$(shasum -a 256 "$FILE" | awk '{print $1}')
+    else
+        rm -f "$FILE"
+        error "sha256sum or shasum is needed to verify the download."
+    fi
+
+    if [ -z "$CHECKSUMS" ]; then
+        CHECKSUMS=$(curl -fsSL "$DOWNLOAD_BASE/checksums-${VERSION}.sha256") || CHECKSUMS=""
+    fi
+    EXPECTED=$(printf '%s\n' "$CHECKSUMS" | awk -v n="$NAME" '$2 == n {print $1}')
+
+    if [ -z "$EXPECTED" ]; then
+        rm -f "$FILE"
+        error "No published checksum found for $NAME. Nothing was installed."
+    fi
+    if [ "$ACTUAL" != "$EXPECTED" ]; then
+        rm -f "$FILE"
+        error "Checksum mismatch for $NAME. Nothing was installed."
+    fi
+    info "Checksum verified for $NAME"
+}
+
+# Best guess of the placement region from the system time zone. Prints nothing
+# when unsure; the operator can set host.region later.
+guess_region() {
+    ZONE="${TZ:-}"
+    if [ -z "$ZONE" ] && [ -L /etc/localtime ]; then
+        ZONE=$(readlink /etc/localtime | sed 's#.*zoneinfo/##')
+    fi
+    if [ -z "$ZONE" ] && [ -f /etc/timezone ]; then
+        ZONE=$(cat /etc/timezone)
+    fi
+    case "$ZONE" in
+        Europe/Stockholm|Europe/Oslo|Europe/Copenhagen|Europe/Helsinki|Europe/Tallinn|Europe/Riga|Europe/Vilnius) echo "eu-north" ;;
+        Europe/London|Europe/Dublin|Europe/Paris|Europe/Lisbon|Europe/Madrid|Europe/Brussels) echo "eu-west" ;;
+        Europe/Zurich|Europe/Berlin|Europe/Vienna|Europe/Amsterdam|Europe/Prague|Europe/Warsaw|Europe/Rome|Europe/Budapest|Europe/Luxembourg|Europe/Vaduz) echo "eu-central" ;;
+        America/New_York|America/Toronto|America/Detroit) echo "us-east" ;;
+        America/Chicago|America/Winnipeg) echo "us-central" ;;
+        America/Los_Angeles|America/Vancouver) echo "us-west" ;;
+        Asia/Tokyo|Asia/Seoul) echo "ap-northeast" ;;
+        Asia/Singapore|Asia/Kuala_Lumpur|Australia/Sydney|Australia/Melbourne) echo "ap-southeast" ;;
+    esac
+}
+
 # Download and install the binary
 download_binary() {
-    ARCHIVE_NAME="${BINARY_NAME}-v${VERSION}-${PLATFORM}.tar.gz"
-    URL="https://github.com/${REPO}/releases/download/v${VERSION}/${ARCHIVE_NAME}"
+    ASSET_NAME="${BINARY_NAME}-${VERSION}-${PLATFORM}"
+    DOWNLOAD_BASE="https://github.com/${REPO}/releases/download/v${VERSION}"
+    URL="$DOWNLOAD_BASE/${ASSET_NAME}"
 
     info "Downloading ${BINARY_NAME} v${VERSION} for ${PLATFORM}..."
 
     mkdir -p "$BIN_DIR"
 
-    TMPFILE=$(mktemp)
-    HTTP_CODE=$(curl -fsSL -w '%{http_code}' -o "$TMPFILE" "$URL")
+    HTTP_CODE=$(curl -fsSL -w '%{http_code}' -o "$BIN_DIR/$BINARY_NAME" "$URL")
     if [ "$HTTP_CODE" != "200" ]; then
-        rm -f "$TMPFILE"
+        rm -f "$BIN_DIR/$BINARY_NAME"
         error "Download failed (HTTP $HTTP_CODE). Check that v${VERSION} has a release for ${PLATFORM}."
     fi
 
-    tar xzf "$TMPFILE" -C "$BIN_DIR"
-    rm -f "$TMPFILE"
+    verify_checksum "$BIN_DIR/$BINARY_NAME" "$ASSET_NAME"
     chmod +x "$BIN_DIR/$BINARY_NAME"
     info "Installed to $BIN_DIR/$BINARY_NAME"
 }
@@ -178,50 +228,34 @@ setup_docker_macos() {
 }
 
 setup_docker_linux() {
-    # Check if Docker is installed but just not running
-    if command -v docker >/dev/null 2>&1; then
-        warn "Docker is installed but the daemon isn't running."
-        warn "Start it with: sudo systemctl start docker"
-        DOCKER_AVAILABLE=false
+    # On Linux, we bundle crun (lightweight OCI runtime) — no Docker needed
+    info "Setting up bundled container runtime (crun)..."
+
+    # Map architecture for crun binary name
+    case "$ARCH_NAME" in
+        x86_64)   CRUN_PLATFORM="linux-x86_64" ;;
+        aarch64)  CRUN_PLATFORM="linux-aarch64" ;;
+        *)        warn "No bundled crun for $ARCH_NAME"; DOCKER_AVAILABLE=false; return ;;
+    esac
+
+    CRUN_URL="https://github.com/${REPO}/releases/download/v${VERSION}/crun-${CRUN_PLATFORM}"
+    CRUN_PATH="$BIN_DIR/crun"
+
+    if [ -f "$CRUN_PATH" ]; then
+        info "crun already installed"
+        DOCKER_AVAILABLE=true
         return
     fi
 
-    # Detect package manager and install
-    if command -v apt-get >/dev/null 2>&1; then
-        info "Installing Docker via apt..."
-        if [ "$(id -u)" -eq 0 ]; then
-            apt-get update -qq && apt-get install -y -qq docker.io >/dev/null
-            systemctl start docker 2>/dev/null || true
-            DOCKER_AVAILABLE=true
-        else
-            warn "Root access needed to install Docker."
-            warn "Run: sudo apt-get install docker.io && sudo systemctl start docker"
-            warn "Then add yourself to the docker group: sudo usermod -aG docker $USER"
-            DOCKER_AVAILABLE=false
-        fi
-    elif command -v dnf >/dev/null 2>&1; then
-        info "Installing Docker via dnf..."
-        if [ "$(id -u)" -eq 0 ]; then
-            dnf install -y -q docker && systemctl start docker 2>/dev/null || true
-            DOCKER_AVAILABLE=true
-        else
-            warn "Root access needed to install Docker."
-            warn "Run: sudo dnf install docker && sudo systemctl start docker"
-            DOCKER_AVAILABLE=false
-        fi
-    elif command -v pacman >/dev/null 2>&1; then
-        info "Installing Docker via pacman..."
-        if [ "$(id -u)" -eq 0 ]; then
-            pacman -S --noconfirm docker && systemctl start docker 2>/dev/null || true
-            DOCKER_AVAILABLE=true
-        else
-            warn "Root access needed to install Docker."
-            warn "Run: sudo pacman -S docker && sudo systemctl start docker"
-            DOCKER_AVAILABLE=false
-        fi
+    info "Downloading crun for ${CRUN_PLATFORM}..."
+    if curl -fsSL -o "$CRUN_PATH" "$CRUN_URL"; then
+        verify_checksum "$CRUN_PATH" "crun-${CRUN_PLATFORM}"
+        chmod +x "$CRUN_PATH"
+        info "crun installed to $CRUN_PATH"
+        DOCKER_AVAILABLE=true
     else
-        warn "Could not detect package manager."
-        warn "Install Docker manually: https://docs.docker.com/engine/install/"
+        warn "Failed to download crun. Container workloads won't be available."
+        warn "The Island will still run WASM workloads."
         DOCKER_AVAILABLE=false
     fi
 }
@@ -235,26 +269,60 @@ create_config() {
         return
     fi
 
+    REGION=$(guess_region)
+    if [ -n "$REGION" ]; then
+        REGION_LINE="region = \"$REGION\""
+        info "Region from your time zone: $REGION (change it in the config if wrong)"
+    else
+        REGION_LINE="# region = \"eu-central\"   # not detected; see the setup guide for region names"
+    fi
+
     HOSTNAME=$(hostname -s 2>/dev/null || hostname 2>/dev/null || echo "my-host")
 
     info "Creating default config at $CONFIG_FILE"
     cat > "$CONFIG_FILE" << EOF
 # Archipelag.io Island Configuration
-# Docs: https://github.com/${REPO}
-
-[coordinator]
-nats_url = "tls://island:f925ab35cc3c46e51af6bb9fb900ed47e16c940e4e196bc4@sail.archipelag.io:4222"
+# Docs: https://docs.archipelag.io/getting-started/for-hosts/
 
 [host]
 name = "${HOSTNAME}"
-region = "auto"
+${REGION_LINE}
 
-[preload]
-enabled = true
+[coordinator]
+nats_url = "tls://island:f925ab35cc3c46e51af6bb9fb900ed47e16c940e4e196bc4@sail.archipelag.io:4222"
+api_url = "https://app.archipelag.io"
+
+[workload]
+llm_chat_image = "ghcr.io/archipelag-io/llm-chat:latest"
+gpu_devices = []
+
+[workload.resource_limits]
+memory_mb = 4096
+read_only_rootfs = true
+tmpfs_size_mb = 256
+network_disabled = true
+
+[cache]
+enable_preload = false
+max_cached_images = 10
 
 [model_cache]
 max_cache_gb = 20
+
+# Downloads starter models that fit this machine (several GB). Set to false to skip.
+[preload]
+enabled = true
+
+[signing]
+enabled = true
+require_signature = false
+
+[registry]
+enabled = true
+require_digest = false
 EOF
+    # The config holds a credential
+    chmod 600 "$CONFIG_FILE"
 }
 
 # Add to PATH
@@ -301,7 +369,7 @@ print_success() {
     if [ "$DOCKER_AVAILABLE" = "true" ]; then
         printf "  Docker:  ready\n"
     else
-        printf "  Docker:  not available (WASM-only mode)\n"
+        printf "  Docker:  not available (Cargos that need containers are skipped)\n"
     fi
 
     printf "\n"
@@ -319,7 +387,13 @@ print_success() {
     esac
 
     printf "\n"
-    printf "  Docs: https://github.com/%s\n" "$REPO"
+    printf "${BOLD}Then:${RESET}\n"
+    printf "\n"
+    printf "  1. The Island prints a pairing code (valid for 10 minutes).\n"
+    printf "     Enter it at https://app.archipelag.io/pair\n"
+    printf "  2. The team approves new Islands by hand. Jobs arrive after that.\n"
+    printf "\n"
+    printf "  Guide: https://docs.archipelag.io/getting-started/for-hosts/\n"
     printf "\n"
 }
 

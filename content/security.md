@@ -11,7 +11,7 @@ This page describes the current Phase 2 security model. Experimental features ar
 ## Security model
 
 - **The Coordinator is the authority.** It authenticates participants, selects eligible Islands, dispatches Jobs, and records their state.
-- **Islands run controlled Cargos.** The standard Island software accepts network-approved, signed Cargo artifacts rather than arbitrary Consumer code.
+- **Islands run controlled Cargos.** The standard Island software accepts network-approved Cargo artifacts rather than arbitrary Consumer code.
 - **Cargos are isolated from the Island.** Container execution uses resource limits, seccomp profiles, and registry controls appropriate to the configured sandbox tier.
 - **Consumers are separated from Island operators.** A Consumer's account identity is not sent to an Island as part of a Job.
 - **Failure is expected.** Heartbeats, acknowledgements, retries, requeueing, and cooldowns after failures help the Coordinator respond when an Island becomes unavailable.
@@ -36,7 +36,7 @@ Confidential inference is under active validation. It is not a production guaran
 ### Cargo execution
 
 - Approved Cargo and registry allowlists
-- Signed artifact verification
+- Cosign signature verification, available but not enforced by default yet
 - Per-sandbox seccomp profiles
 - CPU, memory, and execution limits
 - Capability matching before dispatch
@@ -57,7 +57,7 @@ Confidential inference is under active validation. It is not a production guaran
 - Heartbeats and health reporting
 - No requirement to expose an inbound router port for normal operation
 
-The Island software is written in Rust and is available for review in the [public repository](https://github.com/archipelag-io/node-agent).
+The Island software is written in Rust and is available for review in the [public repository](https://github.com/archipelag-io/island).
 
 ## Placement and compliance
 
