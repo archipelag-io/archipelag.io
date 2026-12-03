@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduceMotion = (window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('motion-off'));
   var REPLY = 'Hello! How can I help you today?';
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-url-swap]'), function (fig) {

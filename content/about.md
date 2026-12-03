@@ -18,11 +18,11 @@ The launch use case is AI inference, but the fabric is designed for approved, si
 3. The **Island** runs the approved Cargo in a constrained sandbox.
 4. Results stream back through the Coordinator to the Consumer.
 
-Archipelag.io is not a blockchain. The Coordinator is the control-plane authority for placement, dispatch, identity, billing, and health.
+Archipelag.io is not a blockchain and has no token. The Coordinator is the control-plane authority for placement, dispatch, identity, billing, and health.
 
 ## Why Local-First Compute
 
-- **Lower distance** — real round-trip-time measurements favor responsive nearby Islands.
+- **Shorter distance**: the Coordinator tries Islands in your region first, then neighbouring regions.
 - **Independent supply** — compatible desktops, servers, and mobile devices can contribute capacity.
 - **Transparent placement** — Consumers can see which Island handled a Job and name a preferred region.
 - **Failure-aware routing** — if an Island goes offline, the Coordinator can requeue the Job and select another match.
@@ -46,7 +46,6 @@ Experimental capabilities—including Multi-Island compute, workflow orchestrati
 
 ## Security & Privacy
 
-- Island operators are identity-verified before receiving Jobs.
 - Only approved, signed Cargos may execute.
 - Cargos run with resource limits and sandbox policies.
 - Traffic between Consumers, the Coordinator, and Islands is encrypted in transit.

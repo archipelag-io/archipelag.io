@@ -1,7 +1,7 @@
 {
   "source": "https://app.archipelag.io/api/v1/cargos",
-  "fetched_at": "2026-10-17",
-  "count": 149,
+  "fetched_at": "2026-12-03",
+  "count": 148,
   "formats": [
     {
       "key": "onnx",
@@ -21,7 +21,7 @@
     {
       "key": "gguf",
       "label": "GGUF",
-      "count": 20
+      "count": 19
     },
     {
       "key": "diffusers",
@@ -48,7 +48,7 @@
     {
       "key": "llm",
       "label": "Language models",
-      "count": 20
+      "count": 19
     },
     {
       "key": "image",
@@ -123,18 +123,6 @@
       "format_label": "GGUF",
       "category": "llm",
       "requirement": "4 GB RAM",
-      "gpu": false
-    },
-    {
-      "slug": "gguf-gemma-3n-e2b-mobile",
-      "name": "Gemma 3n E2B",
-      "description": "Google Gemma 3n — efficient on-device model, multimodal",
-      "runtime_type": "llmcpp",
-      "format": "gguf",
-      "format_icon": "GGUF",
-      "format_label": "GGUF",
-      "category": "llm",
-      "requirement": "2 GB RAM",
       "gpu": false
     },
     {

@@ -1,0 +1,85 @@
+{% extends "page.html" %}
+{% block content %}
+{% set catalog = load_data(path="data/cargos.json") %}
+<section class="page-head" aria-labelledby="vision-title">
+    <div class="container">
+        <h1 id="vision-title" class="page-head-title">AI should run on computers people already own</h1>
+        <p class="page-head-lead">Inference is becoming a utility. Today it comes from a few very large buildings. We are building the network that lets it also come from the machines around us.</p>
+        <p class="page-head-links"><a href="#built">What is built</a><a href="#unproven">What is unproven</a><a href="#phases">How it is phased</a><a href="mailto:hey@archipelag.io?subject=Archipelag.io">Talk to us</a></p>
+    </div>
+</section>
+
+<section class="section section-alt-flat" aria-labelledby="why-title">
+    <div class="container vision-why">
+        <div class="vision-why-copy">
+            <h2 id="why-title" class="section-title">Why now</h2>
+            <h3>Open models became good enough</h3>
+            <p>Strong models are published with open weights, and small ones run on a laptop or a phone. With <a href="/news/models-that-use-tools/">tool calling</a>, small models can do useful work.</p>
+            <h3>The hardware is already out there</h3>
+            <p>Laptops, gaming PCs and workstations ship with accelerators that are unused for much of the day. No construction permit is needed to use them.</p>
+            <h3>Place and jurisdiction matter</h3>
+            <p>For many organisations, where a request is processed and under whose law is a real question. A network of known machines can record the answer. <a href="/news/europe-without-datacenters/">Our argument for Europe</a> has the long version.</p>
+        </div>
+        <canvas class="island-vignette vision-canvas" data-island-scene="distance" role="img" aria-label="Illustration: a request travels past idle nearby computers to a distant data center"></canvas>
+    </div>
+</section>
+
+<section id="built" class="section" aria-labelledby="built-title">
+    <div class="container">
+        <h2 id="built-title" class="section-title">What is built</h2>
+        <p class="vision-lead">Each line links to something you can check yourself. Catalog figure from {{ catalog.fetched_at | date(format="%-d %B %Y") }}.</p>
+        <dl class="evidence">
+            <div><dt>End-to-end path</dt><dd>A Job goes from the browser or API to an independently operated machine and streams back. <a href="https://app.archipelag.io/playground">Try it</a></dd></div>
+            <div><dt>{{ catalog.count }} Cargos in the catalog</dt><dd>Language models, images, audio and utilities. A listing does not mean an Island for it is online. <a href="/cargo/">Browse</a></dd></div>
+            <div><dt>Island software 0.6</dt><dd>macOS, Linux and Windows builds, signed, with the source in public. <a href="https://github.com/archipelag-io/island">Read the code</a></dd></div>
+            <div><dt>OpenAI-compatible API</dt><dd>Streaming and tool calling, with Python and JavaScript SDK sources. <a href="https://app.archipelag.io/api/v1/docs">API reference</a></dd></div>
+            <div><dt>A virtual exchange</dt><dd>Asking prices, budgets and clearing run on credits without cash value. <a href="/matchmaking/">How it works</a></dd></div>
+            <div><dt>Reputation and records</dt><dd>Karma per Island, and a record of which Island ran each Job. <a href="/how-it-works/#credits">Read the rules</a></dd></div>
+        </dl>
+    </div>
+</section>
+
+<section id="unproven" class="section section-alt-flat" aria-labelledby="unproven-title">
+    <div class="container">
+        <h2 id="unproven-title" class="section-title">What is unproven</h2>
+        <p class="vision-lead">A network has to earn its claims. These are the open questions, and what would answer them.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Open questions">
+        <table class="vision-table">
+            <thead><tr><th scope="col">Question</th><th scope="col">Where it stands</th><th scope="col">What would answer it</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Will enough people run Islands?</th><td>Supply is early. Availability depends on who is online.</td><td>Islands in several regions that stay online for weeks</td></tr>
+                <tr><th scope="row">Is it reliable on home hardware?</th><td>Retry and requeue exist; long-run measurements do not.</td><td>Published completion rates with dates and methods</td></tr>
+                <tr><th scope="row">Will people pay for it?</th><td>No money changes hands. The exchange is a simulation.</td><td>Design partners with a recurring workload</td></tr>
+                <tr><th scope="row">Can private data run here?</th><td>Confidential execution is an unaudited prototype.</td><td>An independent audit and verified attestation</td></tr>
+                <tr><th scope="row">Can large models span machines?</th><td>Multi-Island execution is experimental.</td><td>Repeatable runs across independent operators</td></tr>
+            </tbody>
+        </table>
+        </div>
+    </div>
+</section>
+
+<section id="phases" class="section" aria-labelledby="phases-title">
+    <div class="container">
+        <h2 id="phases-title" class="section-title">How it is phased</h2>
+        <ol class="phases" role="list">
+            <li class="is-done"><span>Done</span><h3>1. The network</h3><p>Islands register, Jobs are dispatched, answers stream back.</p></li>
+            <li class="is-now" aria-current="step"><span>Now</span><h3>2. The catalog</h3><p>Open models as Cargos, better reliability, free on virtual credits.</p></li>
+            <li><span>Later, no date</span><h3>3. Monetization</h3><p>Real billing and payouts, once the catalog is worth paying for. The trigger is quality.</p></li>
+        </ol>
+        <p class="vision-lead">The planned model is a market in which Islands set prices and Consumers set budgets. Fees, payment methods and terms are not decided. There is no token and no blockchain. <a href="/news/phase-2-building-the-catalog/">Why we decided to wait</a>.</p>
+    </div>
+</section>
+
+<section class="section section-alt-flat" aria-labelledby="talk-title">
+    <div class="container vision-talk">
+        <div>
+            <h2 id="talk-title" class="section-title">Talk to us</h2>
+            <p class="vision-lead">If you are evaluating the project as a partner, customer or investor, write to us with your questions. This page is information and not an offer of any kind.</p>
+        </div>
+        <div class="vision-talk-cta">
+            <a href="mailto:hey@archipelag.io?subject=Archipelag.io" class="btn btn-tropical">Write to the team</a>
+            <a href="/team/" class="btn btn-secondary">Meet the team</a>
+        </div>
+    </div>
+</section>
+{% endblock content %}

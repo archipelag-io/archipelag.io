@@ -1,0 +1,8 @@
+{"terms":[
+{"key":"Consumer","text":"A person or program that asks the network for compute."},
+{"key":"Island","text":"A computer that contributes compute by running the Archipelag.io Island software."},
+{"key":"Cargo","text":"An approved, signed package that runs a specific model or task on an Island."},
+{"key":"Coordinator","text":"The control plane. It picks an Island for each Job, relays results and keeps the records."},
+{"key":"Job","text":"One request, such as a chat message or an image."},
+{"key":"Karma","text":"An Island's public track record. Hours of successful compute raise it; failures lower it."}
+]}

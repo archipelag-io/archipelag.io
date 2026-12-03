@@ -6,10 +6,10 @@
 
 // Base section — increased to 8rem+ padding
 .section {
-  padding: var(--space-24) 0;
+  padding: var(--space-16) 0;
 
   @media (min-width: 768px) {
-    padding: var(--space-32) 0;
+    padding: var(--space-24) 0;
   }
 }
 
@@ -732,7 +732,7 @@ html.light .header-logo img { filter: none; }
 
 .header-nav {
   display: none;
-  @media (min-width: 768px) { display: flex; align-items: center; gap: var(--space-8); margin-left: auto; margin-right: var(--space-6); }
+  @media (min-width: 960px) { display: flex; align-items: center; gap: var(--space-8); margin-left: auto; margin-right: var(--space-6); }
 }
 
 .nav-link {
@@ -771,7 +771,6 @@ html.light .header-logo img { filter: none; }
 }
 
 .nav-menu-dropdown:hover .nav-menu-chevron,
-.nav-menu-dropdown:focus-within .nav-menu-chevron,
 .nav-menu-dropdown.open .nav-menu-chevron {
   transform: rotate(180deg);
 }
@@ -798,7 +797,6 @@ html:not(.light) .nav-menu-panel {
 }
 
 .nav-menu-dropdown:hover .nav-menu-panel,
-.nav-menu-dropdown:focus-within .nav-menu-panel,
 .nav-menu-dropdown.open .nav-menu-panel {
   opacity: 1;
   visibility: visible;
@@ -914,7 +912,6 @@ html.light .nav-dropdown-chevron {
 }
 
 .nav-dropdown:hover .nav-dropdown-menu,
-.nav-dropdown:focus-within .nav-dropdown-menu,
 .nav-dropdown.open .nav-dropdown-menu {
   opacity: 1;
   visibility: visible;
@@ -973,7 +970,7 @@ html.light .nav-dropdown-chevron {
   border: none;
   cursor: pointer;
   color: var(--text);
-  @media (min-width: 768px) { display: none; }
+  @media (min-width: 960px) { display: none; }
   svg { width: 24px; height: 24px; }
 }
 
@@ -1114,7 +1111,7 @@ html.light .footer-logo img { filter: invert(1); }
       font-family: var(--font-brand);
       font-size: var(--text-base);
       font-weight: 400;
-      color: #777;
+      color: #a0a0a0;
       text-decoration: none;
       white-space: nowrap;
       transition: color 0.15s ease;
@@ -1153,7 +1150,7 @@ html.light .footer-logo img { filter: invert(1); }
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   font-family: var(--font-brand);
   font-size: var(--text-base);
-  color: #444;
+  color: #8f8f8f;
 
   @media (min-width: 768px) {
     flex-direction: row;
@@ -1175,7 +1172,7 @@ html.light .footer-logo img { filter: invert(1); }
   }
 
   .footer-social-disabled {
-    color: #444;
+    color: #8f8f8f;
     display: flex;
     align-items: center;
     cursor: default;

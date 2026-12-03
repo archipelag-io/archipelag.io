@@ -467,6 +467,9 @@
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(updateComparison, 150);
   });
+  // The chart has no size while its fold is closed
+  var fold = document.querySelector('details.fold');
+  if (fold) fold.addEventListener('toggle', function () { if (fold.open) updateComparison(); });
   var obs = new MutationObserver(function () { updateComparison(); });
   obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 })();

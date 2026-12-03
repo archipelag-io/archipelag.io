@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -37,10 +37,10 @@
     <!-- Styles -->
     <link rel="stylesheet" href="{{ get_url(path='main.css', cachebust=true) }}">
 
-    <!-- Dark-first: only add light class if explicitly selected -->
+    <!-- Light first: dark only if the visitor chose it -->
     <script>
-        if (localStorage.getItem('theme') === 'light') {
-            document.documentElement.classList.add('light');
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.remove('light');
         }
     </script>
 </head>
@@ -109,7 +109,7 @@
     </div>
 
     <script>
-        // Theme toggle (dark-first: toggles light class)
+        // Theme toggle (light first: toggles the light class)
         const toggle = document.getElementById('theme-toggle');
         toggle.addEventListener('click', () => {
             const isLight = document.documentElement.classList.toggle('light');
@@ -117,5 +117,6 @@
         });
 
     </script>
+    <script src="{{ get_url(path='js/island-vignettes.js', cachebust=true) }}" defer></script>
 </body>
 </html>

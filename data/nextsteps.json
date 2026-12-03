@@ -1,0 +1,204 @@
+{
+ "pages": [
+  {
+   "path": "/how-it-works/",
+   "items": [
+    {
+     "title": "Try it",
+     "text": "Send a first Job from the browser.",
+     "url": "https://app.archipelag.io/playground"
+    },
+    {
+     "title": "Run an Island",
+     "text": "Put a machine you own on the network.",
+     "url": "/earn/"
+    },
+    {
+     "title": "Go deeper",
+     "text": "Read the architecture documentation.",
+     "url": "https://docs.archipelag.io/architecture"
+    }
+   ]
+  },
+  {
+   "path": "/use/",
+   "items": [
+    {
+     "title": "Browse the Cargos",
+     "text": "See which models the catalog holds.",
+     "url": "/cargo/"
+    },
+    {
+     "title": "How it works",
+     "text": "Follow a Job from request to answer.",
+     "url": "/how-it-works/"
+    },
+    {
+     "title": "Security",
+     "text": "What an Island can and cannot see.",
+     "url": "/security/"
+    }
+   ]
+  },
+  {
+   "path": "/earn/",
+   "items": [
+    {
+     "title": "How it works",
+     "text": "What your Island does in the network.",
+     "url": "/how-it-works/"
+    },
+    {
+     "title": "Compute Exchange",
+     "text": "How asking prices and budgets meet.",
+     "url": "/matchmaking/"
+    },
+    {
+     "title": "Security",
+     "text": "What protects your machine.",
+     "url": "/security/"
+    }
+   ]
+  },
+  {
+   "path": "/vision/",
+   "items": [
+    {
+     "title": "Current status",
+     "text": "What works today and what is experimental.",
+     "url": "/status/"
+    },
+    {
+     "title": "Team",
+     "text": "Who is building this.",
+     "url": "/team/"
+    },
+    {
+     "title": "Talk to us",
+     "text": "Questions, partnerships, press.",
+     "url": "/contact/"
+    }
+   ]
+  },
+  {
+   "path": "/pricing/",
+   "items": [
+    {
+     "title": "Compute Exchange",
+     "text": "How the virtual market works.",
+     "url": "/matchmaking/"
+    },
+    {
+     "title": "Try it",
+     "text": "Phase 2 is free, no card needed.",
+     "url": "https://app.archipelag.io/playground"
+    },
+    {
+     "title": "Current status",
+     "text": "Where billing stands.",
+     "url": "/status/"
+    }
+   ]
+  },
+  {
+   "path": "/matchmaking/",
+   "items": [
+    {
+     "title": "Pricing",
+     "text": "Who pays what during Phase 2.",
+     "url": "/pricing/"
+    },
+    {
+     "title": "Run an Island",
+     "text": "Set your own asking price.",
+     "url": "/earn/"
+    },
+    {
+     "title": "Live exchange",
+     "text": "See the virtual market.",
+     "url": "https://app.archipelag.io/exchange"
+    }
+   ]
+  },
+  {
+   "path": "/status/",
+   "items": [
+    {
+     "title": "How it works",
+     "text": "The network in eight short chapters.",
+     "url": "/how-it-works/"
+    },
+    {
+     "title": "Vision",
+     "text": "Why we are building it, and what is unproven.",
+     "url": "/vision/"
+    },
+    {
+     "title": "News",
+     "text": "What shipped recently.",
+     "url": "/news/"
+    }
+   ]
+  },
+  {
+   "path": "/security/",
+   "items": [
+    {
+     "title": "Trust and safety",
+     "text": "What is allowed on the network.",
+     "url": "/trust-safety/"
+    },
+    {
+     "title": "How it works",
+     "text": "The trust model in plain words.",
+     "url": "/how-it-works/#trust"
+    },
+    {
+     "title": "Current status",
+     "text": "Which controls are experimental.",
+     "url": "/status/"
+    }
+   ]
+  },
+  {
+   "path": "/about/",
+   "items": [
+    {
+     "title": "Vision",
+     "text": "Why now, and what is unproven.",
+     "url": "/vision/"
+    },
+    {
+     "title": "How it works",
+     "text": "The network in eight short chapters.",
+     "url": "/how-it-works/"
+    },
+    {
+     "title": "Team",
+     "text": "Who is building this.",
+     "url": "/team/"
+    }
+   ]
+  },
+  {
+   "path": "/cargo/",
+   "items": [
+    {
+     "title": "Use AI",
+     "text": "Call these models from your code.",
+     "url": "/use/"
+    },
+    {
+     "title": "How it works",
+     "text": "What a Cargo is and why it is signed.",
+     "url": "/how-it-works/#cargo"
+    },
+    {
+     "title": "Publish a Cargo",
+     "text": "Guide for developers.",
+     "url": "https://docs.archipelag.io/guides/publishing/"
+    }
+   ]
+  }
+ ]
+}

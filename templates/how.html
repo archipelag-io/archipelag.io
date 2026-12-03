@@ -1,0 +1,80 @@
+{% extends "page.html" %}
+{% block body_attrs %} class="page-how"{% endblock body_attrs %}
+{% block content %}
+<section class="page-head" aria-labelledby="how-title">
+    <div class="container">
+        <h1 id="how-title" class="page-head-title">How Archipelag.io works</h1>
+        <p class="page-head-lead">Eight short chapters. Read them in plain words, or switch to the technical version of the same story.</p>
+        <div class="depth" role="group" aria-label="Level of detail" hidden>
+            <button type="button" data-depth-to="plain" aria-pressed="true">Plain words</button>
+            <button type="button" data-depth-to="tech" aria-pressed="false">Technical</button>
+        </div>
+    </div>
+</section>
+<div class="container story" data-story>
+    <div class="story-stage">
+        <canvas class="story-canvas" data-island-scene="distance" role="img" aria-label="Animated illustration of the current chapter"></canvas>
+        <ol class="story-dots" role="list" aria-label="Chapters">
+            <li><a href="#problem"><span class="sr-only">Chapter 1: </span>Idle machines nearby</a></li>
+            <li><a href="#island"><span class="sr-only">Chapter 2: </span>Islands</a></li>
+            <li><a href="#cargo"><span class="sr-only">Chapter 3: </span>Cargos</a></li>
+            <li><a href="#placement"><span class="sr-only">Chapter 4: </span>Matching</a></li>
+            <li><a href="#stream"><span class="sr-only">Chapter 5: </span>Streaming</a></li>
+            <li><a href="#failure"><span class="sr-only">Chapter 6: </span>Failure</a></li>
+            <li><a href="#credits"><span class="sr-only">Chapter 7: </span>Credits and Karma</a></li>
+            <li><a href="#trust"><span class="sr-only">Chapter 8: </span>Trust</a></li>
+        </ol>
+    </div>
+    <div class="story-chapters">
+        <section class="story-chapter" id="problem" data-scene="distance" aria-labelledby="problem-t">
+            <p class="story-num">1 of 8</p>
+            <h2 id="problem-t">AI requests travel far</h2>
+            <div class="depth-plain"><p>When you ask an AI a question, it usually travels to a large data center, often in another country. Meanwhile capable computers sit idle in homes, offices and labs around you.<br><br>Archipelag.io connects those computers, so a nearby one can answer instead.</p></div>
+            <div class="depth-tech"><p>The network is a control plane over independently operated machines. Archipelag.io owns the scheduling, the identity and the accounting; it does not own the hardware. The launch use case is inference with open-weight models. The scheduler itself does not depend on the kind of work.</p></div>
+        </section>
+        <section class="story-chapter" id="island" data-scene="idle" aria-labelledby="island-t">
+            <p class="story-num">2 of 8</p>
+            <h2 id="island-t">Any capable computer can be an Island</h2>
+            <div class="depth-plain"><p>An Island is a computer whose owner has installed our software. It can be a gaming PC, a Mac, a server or, experimentally, a phone. The owner decides when it is available and can leave at any time.</p></div>
+            <div class="depth-tech"><p>The Island software is a Rust binary on Tokio. It registers its hardware, sends heartbeats and opens only outbound connections, so no router port has to be exposed. Runtimes include Docker containers, WASM, llama.cpp for GGUF models and ONNX; phones use their own on-device runtimes.</p></div>
+        </section>
+        <section class="story-chapter" id="cargo" data-scene="cargo" aria-labelledby="cargo-t">
+            <p class="story-num">3 of 8</p>
+            <h2 id="cargo-t">Islands run approved Cargos, nothing else</h2>
+            <div class="depth-plain"><p>A Cargo is a sealed package that holds one model or task. We review it and sign it. An Island checks the signature before it runs anything, so nobody can send random code to your computer.</p></div>
+            <div class="depth-tech"><p>Container Cargos are verified with cosign and must come from an allowlisted registry. Execution applies a seccomp profile per sandbox tier with CPU, memory and time limits. Consumers submit input to a Cargo and never submit code.</p></div>
+        </section>
+        <section class="story-chapter" id="placement" data-scene="placement" aria-labelledby="placement-t">
+            <p class="story-num">4 of 8</p>
+            <h2 id="placement-t">Every Job is matched to an Island</h2>
+            <div class="depth-plain"><p>Your request is called a Job. The Coordinator looks for an Island that can run the model, is free, and is in your region. If there is none, it looks in neighbouring regions and then further away.</p></div>
+            <div class="depth-tech"><p>Placement filters by capability fit and budget, prefers the same region, then adjacent regions, then any, and ranks by warm containers, current load and a reputation score. A Job can name a preferred region. Strict enforcement, where a Job never leaves its region, is in development. Round-trip time is not measured.</p></div>
+        </section>
+        <section class="story-chapter" id="stream" data-scene="streaming" aria-labelledby="stream-t">
+            <p class="story-num">5 of 8</p>
+            <h2 id="stream-t">The answer arrives word by word</h2>
+            <div class="depth-plain"><p>The Island starts sending words as soon as it has them. They pass through the Coordinator and appear on your screen while the rest is still being written.</p></div>
+            <div class="depth-tech"><p>Jobs are dispatched over NATS JetStream. Output is streamed as chunks back to the Coordinator, which relays them over a WebSocket to the browser or as server-sent events on the OpenAI-compatible API, including tool calls.</p></div>
+        </section>
+        <section class="story-chapter" id="failure" data-scene="failover" aria-labelledby="failure-t">
+            <p class="story-num">6 of 8</p>
+            <h2 id="failure-t">If an Island disappears, another takes over</h2>
+            <div class="depth-plain"><p>Home computers get switched off and connections drop. That is expected. When an Island goes quiet, the Coordinator notices and can give the Job to a different one.</p></div>
+            <div class="depth-tech"><p>An Island whose last heartbeat is older than 60 seconds counts as offline. Jobs that failed or stayed unplaced go back to the queue while they have retries left. Islands that fail repeatedly enter a cooldown.</p></div>
+        </section>
+        <section class="story-chapter" id="credits" data-scene="earning" aria-labelledby="credits-t">
+            <p class="story-num">7 of 8</p>
+            <h2 id="credits-t">Good work is recorded</h2>
+            <div class="depth-plain"><p>An Island earns credits for each Job it completes, and builds Karma, its public track record. In the current phase credits are virtual: they have no cash value and nobody is paid.</p></div>
+            <div class="depth-tech"><p>Island operators set an asking price per Cargo and Consumers set a budget; the clearing price comes from the virtual exchange. Karma starts at 0 and rises by 1 per 60 minutes of successful compute. A failure costs 5, a timeout 3, a disconnect 20. Karma gates when Jobs start to be credited. It does not affect placement.</p></div>
+        </section>
+        <section class="story-chapter" id="trust" data-scene="security" aria-labelledby="trust-t">
+            <p class="story-num">8 of 8</p>
+            <h2 id="trust-t">Who can see what</h2>
+            <div class="depth-plain"><p>The Island that answers you has to read your request to do so. It is not told who you are. During this phase, please do not send anything secret.</p></div>
+            <div class="depth-tech"><p>Job data is encrypted in transit and available to the execution environment while the Cargo runs. The Consumer account identity is not part of the dispatch. The Coordinator sees requests and records which Island ran each Job. Confidential execution exists as an unaudited security prototype and should not be relied on.</p></div>
+        </section>
+    </div>
+</div>
+<script src="{{ get_url(path='js/story.js', cachebust=true) }}" defer></script>
+{% endblock content %}

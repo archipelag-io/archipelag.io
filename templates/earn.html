@@ -156,10 +156,10 @@
 {% block content %}
         <!-- Hero -->
         <div class="hero-wrapper" id="hero-wrapper">
-        <section class="hero-section" aria-labelledby="hero-title" style="overflow:hidden;">
-            <canvas id="archipelago-map" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"></canvas>
+        <section class="hero-section hero-split hero-compact" data-hero-layout="split" aria-labelledby="hero-title" style="overflow:hidden;">
+            <canvas id="archipelago-map" class="hero-map" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"></canvas>
             <div class="container" style="position:relative;z-index:3;">
-                <div class="hero-glass">
+                <div class="hero-copy">
                     <span class="section-eyebrow">For Island Operators</span>
                     <h1 id="hero-title" class="hero-title">Put idle hardware <span class="accent">to work.</span></h1>
                     <p class="hero-subtitle">
@@ -591,7 +591,7 @@
                                     <button type="button" class="xp-btn km-penalty" data-km="failed">Failed Job &minus;5</button>
                                     <button type="button" class="xp-btn km-penalty" data-km="disconnect">Disconnect &minus;20</button>
                                 </div>
-                                <ol class="km-log" role="log" aria-live="polite" aria-label="Karma changes" data-km-log></ol>
+                                <div role="log" aria-live="polite" aria-label="Karma changes"><ol class="km-log" data-km-log></ol></div>
                                 <div class="km-foot">
                                     <span class="xp-note">Try it: run a few hours, then drop a Job.</span>
                                     <span>
@@ -677,6 +677,7 @@
                     <p class="section-subtitle">Synthetic Phase 2 credit attribution at <span id="comp-hours">8</span>h/day and 15% utilization.</p>
                 </div>
 
+                <details class="fold"><summary>Show every GPU</summary>
                 <div class="calc-comparison" id="calc-comparison">
                     <!-- Comparison Chart -->
                     <div class="calc-chart-wrapper" style="margin-bottom:var(--space-8);">
@@ -701,6 +702,7 @@
                         Synthetic values use example Cargo amounts, hardware multipliers, and assumed utilization. They are not live rates or an income forecast; no commercial fee or conversion schedule is active.
                     </p>
                 </div>
+                </details>
             </div>
         </section>
 
@@ -758,7 +760,8 @@
         </section>
 
         <!-- Multi-Island Compute -->
-        <section id="multi-island-compute" class="section" aria-labelledby="multi-island-title" data-toc="Multi-Island">
+        <div class="container lab-folds"><details class="fold fold-lab"><summary>Multi-Island compute (experimental)</summary>
+        <section id="multi-island-compute" class="section" aria-labelledby="multi-island-title">
             <div class="container">
                 <div class="antigrid-wrapper">
                     <div class="antigrid antigrid-2">
@@ -848,9 +851,11 @@
                 </div>
             </div>
         </section>
+        </details></div>
 
         <!-- Developer Track -->
-        <section id="developer-track" class="section section-alt-flat" aria-labelledby="developer-title" data-toc="Publish Cargos">
+        <div class="container lab-folds"><details class="fold fold-lab"><summary>Publish your own Cargos</summary>
+        <section id="developer-track" class="section section-alt-flat" aria-labelledby="developer-title">
             <div class="container">
                 <div class="section-header">
                     <span class="section-eyebrow">Developer Track</span>
@@ -895,6 +900,7 @@
                 </div>
             </div>
         </section>
+        </details></div>
 
         <!-- CTA -->
         <section class="section section-alt-flat section-aurora cta-section" aria-labelledby="cta-title">

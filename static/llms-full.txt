@@ -101,7 +101,7 @@ No. Phase 2 credits and Island earnings are virtual and have no cash value. Real
 
 ### Does Archipelag.io guarantee local execution or compliance?
 
-No. Placement favors nearby compatible Islands and can apply configured regional restrictions. Availability and compatibility still determine placement. These controls can support governance but are not legal guarantees.
+No. Placement favors nearby compatible Islands and tries a preferred region first; strict regional enforcement is in development. Availability and compatibility still determine placement. These controls can support governance but are not legal guarantees.
 
 ### Is every catalog entry runnable?
 
