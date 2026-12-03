@@ -1,0 +1,11 @@
+{% set steps = load_data(path="data/nextsteps.json") %}
+{% for p in steps.pages %}{% if current_path and p.path == current_path %}
+<nav class="next-steps" aria-label="Where to go next">
+    <div class="container">
+        <h2 class="next-steps-title">Where to go next</h2>
+        <ul class="next-steps-list" role="list">
+            {% for i in p.items %}<li><a href="{{ i.url }}"><strong>{{ i.title }}</strong><span>{{ i.text }}</span></a></li>{% endfor %}
+        </ul>
+    </div>
+</nav>
+{% endif %}{% endfor %}

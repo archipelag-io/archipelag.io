@@ -175,10 +175,10 @@
 {% block content %}
         <!-- Hero -->
         <div class="hero-wrapper" id="hero-wrapper">
-        <section class="hero-section" aria-labelledby="hero-title" style="overflow:hidden;">
-            <canvas id="archipelago-map" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"></canvas>
+        <section class="hero-section hero-split hero-compact" data-hero-layout="split" aria-labelledby="hero-title" style="overflow:hidden;">
+            <canvas id="archipelago-map" class="hero-map" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"></canvas>
             <div class="container" style="position:relative;z-index:3;">
-                <div class="hero-glass">
+                <div class="hero-copy">
                     <span class="section-eyebrow">For Developers &amp; AI Users</span>
                     <h1 id="hero-title" class="hero-title">Your OpenAI code, <span class="accent">on a nearby Island.</span></h1>
                     <p class="hero-subtitle">
@@ -534,8 +534,10 @@
             {% include "partials/maturity-key.html" %}
         </div>
 
+        <div class="container lab-folds">
+        <details class="fold fold-lab"><summary>Multi-Island compute and batch fan-out</summary>
         <!-- Multi-Island Compute -->
-        <section id="scale-beyond-one-island" class="section section-alt-flat" aria-labelledby="multi-island-title" data-toc="Multi-Island">
+        <section id="scale-beyond-one-island" class="section section-alt-flat" aria-labelledby="multi-island-title">
             <div class="container">
                 <div class="section-header">
                     <span class="section-eyebrow">Scale Beyond One Island</span>
@@ -623,9 +625,10 @@
                 </div>
             </div>
         </section>
-
+        </details>
+        <details class="fold fold-lab"><summary>Workflow pipelines</summary>
         <!-- Workflow Orchestration -->
-        <section id="workflows" class="section" aria-labelledby="workflows-title" data-toc="Workflows">
+        <section id="workflows" class="section" aria-labelledby="workflows-title">
             <div class="container">
                 <div class="antigrid-wrapper">
                     <div class="antigrid antigrid-2">
@@ -715,9 +718,10 @@
                 </div>
             </div>
         </section>
-
+        </details>
+        <details class="fold fold-lab"><summary>Caching, A/B testing, fine-tuning and confidential inference</summary>
         <!-- Advanced Capabilities -->
-        <section id="advanced" class="section section-alt-flat" aria-labelledby="advanced-title" data-toc="Advanced">
+        <section id="advanced" class="section section-alt-flat" aria-labelledby="advanced-title">
             <div class="container">
                 <div class="section-header">
                     <span class="section-eyebrow">Advanced Capabilities</span>
@@ -820,6 +824,8 @@
                 </div>
             </div>
         </section>
+        </details>
+        </div>
 
         <!-- CTA -->
         <section class="section section-alt-flat section-aurora cta-section" aria-labelledby="cta-title">

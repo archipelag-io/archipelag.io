@@ -4,7 +4,7 @@
   if (!wrapper) return;
   const section = wrapper.querySelector('.hero-section');
   const SCROLL_DISTANCE = 200;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduceMotion = (window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('motion-off'));
 
   function update() {
     if (reduceMotion) return;
@@ -29,7 +29,7 @@
   const section = canvas.parentElement;
   const networkStatusLabel = document.getElementById('network-sim-status');
   const networkAnnouncer = document.getElementById('network-sim-announcer');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduceMotion = (window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('motion-off'));
 
   function resize() {
     const rect = canvas.parentElement.getBoundingClientRect();
@@ -153,7 +153,7 @@
     const newCols = Math.max(Math.ceil(needed * 0.6), 30);
     const newRows = Math.max(needed - newCols, 20);
 
-    if (newCols === COLS && newRows === ROWS) return;
+    if (newCols === COLS && newRows === ROWS) { rebuildNetwork(w, h); return; }
 
     COLS = newCols;
     ROWS = newRows;
@@ -168,10 +168,12 @@
   function rebuildNetwork(w, h) {
     const baseOx = w / 2 - (COLS - ROWS) * TX / 2;
     const baseOy = h / 2 - (COLS + ROWS) * TY / 2;
+    const split = section.dataset.heroLayout === 'split';
     const candidates = [];
     for (let r = 2; r < ROWS - 2; r++)
       for (let c = 2; c < COLS - 2; c++)
-        if (map[r][c] !== 0 && [[0,1],[1,0],[0,-1],[-1,0]].some(([dr, dc]) => map[r + dr][c + dc] === 0)) {
+        // The split hero places its Islands where the copy is not, so any cell may become land
+        if (split || map[r][c] !== 0 && [[0,1],[1,0],[0,-1],[-1,0]].some(([dr, dc]) => map[r + dr][c + dc] === 0)) {
           const screen = toScreen(c, r, baseOx, baseOy);
           if (screen.x > 28 && screen.x < w - 28 && screen.y > 64 && screen.y < h - 46)
             candidates.push({ r, c, screenX: screen.x, screenY: screen.y });
@@ -180,7 +182,23 @@
     const gen = mulberry32(COLS * 97 + ROWS * 193);
     networkNodes = [];
     const targetCount = Math.min(8, Math.max(6, Math.round((COLS + ROWS) / 16)));
-    const targets = [
+    const narrow = w < 900;
+    // Split hero: copy on the left (above, on phones), network in the rest
+    const splitTargets = narrow ? [
+      { x: 0.16, y: 1 - 92 / h, role: 'consumer' },
+      { x: 0.84, y: 1 - 110 / h, role: 'producer' },
+      { x: 0.5, y: 1 - 132 / h, role: 'producer' },
+      { x: 0.56, y: 1 - 60 / h, role: 'producer' },
+    ] : [
+      { x: 0.60, y: 0.5, role: 'consumer' },
+      { x: 0.9, y: 0.72, role: 'consumer' },
+      { x: 0.7, y: 0.2, role: 'producer' },
+      { x: 0.9, y: 0.26, role: 'producer' },
+      { x: 0.78, y: 0.48, role: 'producer' },
+      { x: 0.68, y: 0.78, role: 'producer' },
+      { x: 0.56, y: 0.2, role: 'producer' },
+    ];
+    const targets = split ? splitTargets : [
       { x: 0.12, y: 0.52, role: 'consumer' },
       { x: 0.88, y: 0.48, role: 'consumer' },
       { x: 0.14, y: 0.2, role: 'producer' },
@@ -484,6 +502,7 @@
     ctx.lineTo(cx, cy + h + d); ctx.lineTo(cx - w, cy + d);
     ctx.closePath();
     ctx.fillStyle = bg; ctx.fill();
+    ctx.fillStyle = `rgba(${color}, ${alpha * 0.12})`; ctx.fill();
     ctx.strokeStyle = `rgba(${color}, ${alpha * 0.3})`;
     ctx.lineWidth = 0.8; ctx.stroke();
 
@@ -492,6 +511,7 @@
     ctx.lineTo(cx, cy + h + d); ctx.lineTo(cx + w, cy + d);
     ctx.closePath();
     ctx.fillStyle = bg; ctx.fill();
+    ctx.fillStyle = `rgba(${color}, ${alpha * 0.06})`; ctx.fill();
     ctx.strokeStyle = `rgba(${color}, ${alpha * 0.25})`;
     ctx.lineWidth = 0.8; ctx.stroke();
   }
@@ -500,6 +520,7 @@
     const w = TX - 2, h = TY - 1;
     drawRoundedIsoDiamond(cx, cy, w, h, R);
     ctx.fillStyle = bg; ctx.fill();
+    ctx.fillStyle = `rgba(${color}, ${alpha * 0.2})`; ctx.fill();
     ctx.strokeStyle = `rgba(${color}, ${alpha * 0.4})`;
     ctx.lineWidth = 1; ctx.stroke();
   }
@@ -719,11 +740,6 @@
     ctx.fillStyle = `rgba(${tone}, ${Math.min(1, alpha * 0.95)})`;
     ctx.font = '700 9px Satoshi, system-ui, sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('AI', cx, y + 10.5);
-    if (active && !reduceMotion) {
-      const scanY = y + 4 + ((time * 8) % 12);
-      ctx.strokeStyle = `rgba(${tone}, 0.28)`;
-      ctx.beginPath(); ctx.moveTo(x + 4, scanY); ctx.lineTo(x + 20, scanY); ctx.stroke();
-    }
     ctx.beginPath(); ctx.moveTo(cx, y + 20); ctx.lineTo(cx, cy - 4); ctx.stroke();
     drawRoundedIsoDiamond(cx, cy - 2, 8, 3.5, 1.5);
     ctx.fillStyle = colors.bg; ctx.fill(); ctx.stroke();
@@ -1219,10 +1235,11 @@
   }
 
   resize();
-  window.addEventListener('resize', () => {
+  // The section also changes height when fonts load, not only on window resize
+  new ResizeObserver(() => {
     resize();
     if (reduceMotion) requestAnimationFrame(draw);
-  });
+  }).observe(canvas.parentElement);
   // Re-adapt when theme toggles
   const obs = new MutationObserver(() => {
     palette = getColors();

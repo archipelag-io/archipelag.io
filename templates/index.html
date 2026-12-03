@@ -81,7 +81,7 @@
                     ]
                 },
                 "datePublished": "2024-01-01",
-                "dateModified": "2026-10-17"
+                "dateModified": "2026-12-03"
             },
             {
                 "@type": "SoftwareApplication",
@@ -96,7 +96,8 @@
                 },
                 "featureList": [
                     "OpenAI-compatible /v1/chat/completions endpoint",
-                    "Proximity-based job routing",
+                    "Region-aware Job placement",
+                    "Tool calling",
                     "Virtual compute exchange for Phase 2 testing",
                     "Real-time token streaming",
                     "Preferred-region placement and execution records",
@@ -221,7 +222,7 @@
         {% set check_icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>' %}
         <!-- Hero -->
         <div class="hero-wrapper" id="hero-wrapper">
-        <section class="hero-section" aria-labelledby="hero-title">
+        <section class="hero-section hero-split" data-hero-layout="split" aria-labelledby="hero-title">
             <canvas id="archipelago-map" class="hero-map" tabindex="0" role="application" aria-label="Interactive Archipelag.io network simulation. Consumer Islands request AI inference from available producer Islands. Click an Island to change its availability, or use arrow keys and Enter."></canvas>
             <span id="network-sim-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></span>
             <div class="hero-horizon" aria-hidden="true"></div>
@@ -232,7 +233,7 @@
                 <span class="legend-interaction">Click an Island to change availability</span>
             </div>
             <div class="container">
-                <div class="hero-glass">
+                <div class="hero-copy">
                     <a href="/status/" class="hero-kicker">
                         <span class="hero-kicker-dot" aria-hidden="true"></span>
                         Open beta &middot; free to use
@@ -242,46 +243,30 @@
                     <h1 id="hero-title" class="hero-title" itemprop="headline">Compute, <span class="accent">closer to you.</span></h1>
                     <p class="hero-subtitle" itemprop="description">
                         Archipelag.io runs open AI models on independently operated computers near you,
-                        instead of in a distant data center. Call it like any OpenAI-compatible API,
-                        or turn your idle hardware into part of the network.
+                        instead of in a distant data center. Chat in the browser, call the OpenAI-compatible API,
+                        or add your own hardware to the network.
                     </p>
                     <div class="hero-cta" role="group" aria-label="Get started options">
                         <a href="https://app.archipelag.io/playground" class="btn btn-tropical btn-lg">Try it free <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
                         <a href="/earn" class="btn btn-secondary btn-lg">Run an Island</a>
                     </div>
-                    <p class="hero-note">No credit card &middot; OpenAI-compatible &middot; Open source</p>
+                    <p class="hero-note">No credit card &middot; OpenAI-compatible &middot; Open-source Island software</p>
                 </div>
             </div>
         </section>
         </div>
 
-        <!-- Live network status (shown only when the API responds) -->
-        <section id="network-status" class="section-status" aria-label="Live network status" hidden>
+        <!-- Pathfinder -->
+        <nav class="paths" aria-label="Choose where to start">
             <div class="container">
-                <div class="status-strip">
-                    <div class="status-item">
-                        <span class="status-pulse" aria-hidden="true"></span>
-                        <span class="status-label">Live network</span>
-                    </div>
-                    <div class="status-divider" aria-hidden="true"></div>
-                    <div class="status-item">
-                        <span class="status-value" id="stat-islands">&mdash;</span>
-                        <span class="status-label" data-one="Island online" data-many="Islands online">Islands online</span>
-                    </div>
-                    <div class="status-divider" aria-hidden="true"></div>
-                    <div class="status-item">
-                        <span class="status-value" id="stat-regions">&mdash;</span>
-                        <span class="status-label" data-one="Region" data-many="Regions">Regions</span>
-                    </div>
-                    <div class="status-divider" aria-hidden="true"></div>
-                    <div class="status-item">
-                        <span class="status-value" id="stat-jobs">&mdash;</span>
-                        <span class="status-label" data-one="Job completed" data-many="Jobs completed">Jobs completed</span>
-                    </div>
-                </div>
+                <ul class="paths-list" role="list">
+                    <li><a href="/how-it-works/"><span class="paths-who">New here</span><strong>Understand it in eight chapters</strong><span class="paths-text">What an Island is, how a Job is matched, who sees what.</span></a></li>
+                    <li><a href="/use/"><span class="paths-who">I build software</span><strong>Call open models by API</strong><span class="paths-text">OpenAI-compatible, streaming, with tool calling.</span></a></li>
+                    <li><a href="/earn/"><span class="paths-who">I have hardware</span><strong>Run an Island</strong><span class="paths-text">One command on macOS, Linux or Windows.</span></a></li>
+                    <li><a href="/vision/"><span class="paths-who">I am evaluating</span><strong>Read the vision</strong><span class="paths-text">Why now, what is built, what is unproven.</span></a></li>
+                </ul>
             </div>
-        </section>
-        <script src="{{ get_url(path='js/network-status.js', cachebust=true) }}" defer></script>
+        </nav>
 
         <!-- The idea, in plain language -->
         <section class="section" aria-labelledby="idea-title">
@@ -297,12 +282,12 @@
                         <div class="antigrid-card antigrid-principle">
                             <canvas class="island-vignette" data-island-scene="routing" aria-hidden="true"></canvas>
                             <h3 class="principle-title">Nearby, not far away</h3>
-                            <p class="principle-desc">Each request goes to a capable machine close to you, so answers start streaming sooner and your data travels a shorter path.</p>
+                            <p class="principle-desc">Each request goes to a capable machine close to you, in your own region first and in neighbouring regions after that.</p>
                         </div>
                         <div class="antigrid-card antigrid-principle">
                             <canvas class="island-vignette" data-island-scene="security" aria-hidden="true"></canvas>
                             <h3 class="principle-title">Safe for both sides</h3>
-                            <p class="principle-desc">Islands only run reviewed, signed model packages inside a sandbox &mdash; never arbitrary code. You can limit which regions your requests may run in.</p>
+                            <p class="principle-desc">Islands only run reviewed, signed model packages inside a sandbox &mdash; never arbitrary code. You can name the region a request should run in, and see which Island ran it.</p>
                         </div>
                         <div class="antigrid-card antigrid-principle">
                             <canvas class="island-vignette" data-island-scene="exchange" aria-hidden="true"></canvas>
@@ -311,22 +296,6 @@
                         </div>
                     </div>
                 </div>
-
-                <dl class="glossary-strip" aria-label="Three terms you will see on this site">
-                    <div class="glossary-item">
-                        <dt>Island</dt>
-                        <dd>A computer that contributes compute to the network.</dd>
-                    </div>
-                    <div class="glossary-item">
-                        <dt>Cargo</dt>
-                        <dd>An approved, signed package that runs a specific AI model.</dd>
-                    </div>
-                    <div class="glossary-item">
-                        <dt>Job</dt>
-                        <dd>One request you send, such as a chat completion.</dd>
-                    </div>
-                    <a class="glossary-link" href="https://docs.archipelag.io/glossary/">Full glossary <span aria-hidden="true">&rarr;</span></a>
-                </dl>
             </div>
         </section>
 
@@ -339,6 +308,7 @@
                     <p class="section-subtitle">What happens between pressing Enter and seeing the answer. Try the next scenario to see what changes when an Island is busy or offline.</p>
                 </div>
                 {% include "partials/job-journey.html" %}
+                <p class="section-more"><a href="/how-it-works/">Read the full story in eight chapters <span aria-hidden="true">&rarr;</span></a></p>
             </div>
         </section>
 
@@ -367,6 +337,44 @@
                     </div>
 
                     {% include "partials/url-swap.html" %}
+                </div>
+            </div>
+        </section>
+
+        <!-- Tool use -->
+        <section id="tools" class="section section-alt-flat preview-section audience-section" aria-labelledby="tools-title">
+            <div class="container">
+                <div class="audience-grid audience-grid-reverse">
+                    <figure class="tool-demo" aria-label="Example of a model calling a calculator tool">
+                        <div class="tool-demo-bar" aria-hidden="true"><span>Chat</span><span class="tool-demo-on">Tools on</span></div>
+                        <div class="tool-demo-body">
+                            <p class="tool-demo-user">What is 17.5% of 2,340?</p>
+                            <div class="tool-demo-call">
+                                <span class="tool-demo-label">Model calls</span>
+                                <code>calculate("2340 * 0.175")</code>
+                                <span class="tool-demo-label">Result</span>
+                                <code class="tool-demo-result">409.5</code>
+                            </div>
+                            <p class="tool-demo-answer">17.5% of 2,340 is 409.5.</p>
+                        </div>
+                        <figcaption>Example conversation. Small models guess at sums. With a tool, they calculate.</figcaption>
+                    </figure>
+                    <div class="preview-content">
+                        <span class="audience-tag audience-tag-use">Tool calling</span>
+                        <h2 id="tools-title" class="preview-title">Small models, real tools</h2>
+                        <p class="preview-desc">
+                            Models on the network can ask for a calculator, the time or a catalog lookup before they answer.
+                            The API takes the same <code>tools</code> definitions as OpenAI&rsquo;s chat completions.
+                        </p>
+                        <ul class="preview-list" role="list">
+                            <li>{{ check_icon | safe }}<span><strong>Your functions stay with you.</strong> The Island sees a tool&rsquo;s name, its description and the result you send back.</span></li>
+                            <li>{{ check_icon | safe }}<span><strong>Well-formed calls.</strong> Desktop and server Islands constrain a tool call to valid JSON.</span></li>
+                        </ul>
+                        <div class="audience-cta">
+                            <a href="https://app.archipelag.io/chat" class="btn btn-tropical">Try it in chat <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+                            <a href="/news/models-that-use-tools/" class="btn btn-ghost">How it works</a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -428,6 +436,7 @@
                         <ul class="capability-list" role="list">
                             <li><strong>Streaming chat API</strong><span>OpenAI-compatible <code>/v1/chat/completions</code>, token-by-token.</span></li>
                             <li><strong>Web chat &amp; playground</strong><span>Try models and API parameters in the browser.</span></li>
+                            <li><strong>Tool calling</strong><span>In the chat with built-in tools, in the API with your own.</span></li>
                             <li><strong>Region-aware placement</strong><span>Jobs go to a capable Island in your region first, then neighbouring regions.</span></li>
                             <li><strong>Preferred regions</strong><span>Say where a Job should run, and see which Island ran it.</span></li>
                             <li><strong>Signed, sandboxed Cargos</strong><span>Signature checks, registry allowlist, seccomp profiles, resource caps.</span></li>
@@ -456,8 +465,35 @@
             </div>
         </section>
 
+        <!-- Latest from the newsroom -->
+        {% set news = get_section(path="news/_index.md") %}
+        <section class="section section-alt-flat" aria-labelledby="news-title">
+            <div class="container">
+                <div class="section-header-row">
+                    <div>
+                        <span class="section-eyebrow">Newsroom</span>
+                        <h2 id="news-title" class="section-title">What we&rsquo;re building</h2>
+                    </div>
+                    <a href="/news" class="btn btn-secondary">All posts <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+                </div>
+
+                <div class="news-preview-grid">
+                    {% for post in news.pages | slice(end=3) %}
+                    <a href="{{ post.permalink }}" class="news-preview-card">
+                        {% if post.extra.category %}
+                        <span class="news-preview-category">{{ post.extra.category }}</span>
+                        {% endif %}
+                        <h3 class="news-preview-title">{{ post.title }}</h3>
+                        <p class="news-preview-desc">{{ post.description }}</p>
+                        <time class="news-preview-date" datetime="{{ post.date }}">{{ post.date | date(format="%B %d, %Y") }}</time>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
         <!-- FAQ -->
-        <section id="faq" class="section section-alt-flat" aria-labelledby="faq-title">
+        <section id="faq" class="section" aria-labelledby="faq-title">
             <div class="container">
                 <div class="faq-layout">
                     <div class="faq-intro">
@@ -495,79 +531,13 @@
             </div>
         </section>
 
-        <!-- Under the hood -->
-        <section class="section" aria-labelledby="architecture-title">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-eyebrow">Under the hood</span>
-                    <h2 id="architecture-title" class="section-title">Built on boring, reliable technology</h2>
-                    <p class="section-subtitle">No blockchain, no token. Open-source software you can read.</p>
-                </div>
-
-                <div class="architecture-archipelago">
-                    <canvas class="island-vignette island-vignette-architecture" data-island-scene="architecture" aria-hidden="true"></canvas>
-                    <p class="architecture-caption">One request, one dependable path: coordinate, dispatch, execute, stream back.</p>
-                </div>
-
-                <div class="antigrid-wrapper">
-                    <div class="antigrid antigrid-3">
-                        <div class="antigrid-card tech-card">
-                            <span class="tech-index" aria-hidden="true">01</span>
-                            <span class="tech-label">Control plane</span>
-                            <span class="tech-name">Elixir / Phoenix</span>
-                            <p class="tech-desc">The Coordinator handles placement, accounting, and health. Elixir supervision isolates failures and keeps concurrent Job state manageable.</p>
-                        </div>
-                        <div class="antigrid-card tech-card">
-                            <span class="tech-index" aria-hidden="true">02</span>
-                            <span class="tech-label">Messaging</span>
-                            <span class="tech-name">NATS JetStream</span>
-                            <p class="tech-desc">NATS carries Job dispatch and streamed output. JetStream acknowledgements support retry and requeue when an Island disappears.</p>
-                        </div>
-                        <div class="antigrid-card tech-card">
-                            <span class="tech-index" aria-hidden="true">03</span>
-                            <span class="tech-label">Island software</span>
-                            <span class="tech-name">Rust / Tokio</span>
-                            <p class="tech-desc">A lightweight binary that manages Cargo runtimes, reports heartbeats, and streams output back to the Coordinator.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Latest from the newsroom -->
-        {% set news = get_section(path="news/_index.md") %}
-        <section class="section section-alt-flat" aria-labelledby="news-title">
-            <div class="container">
-                <div class="section-header-row">
-                    <div>
-                        <span class="section-eyebrow">Newsroom</span>
-                        <h2 id="news-title" class="section-title">What we&rsquo;re building</h2>
-                    </div>
-                    <a href="/news" class="btn btn-secondary">All posts <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
-                </div>
-
-                <div class="news-preview-grid">
-                    {% for post in news.pages | slice(end=3) %}
-                    <a href="{{ post.permalink }}" class="news-preview-card">
-                        {% if post.extra.category %}
-                        <span class="news-preview-category">{{ post.extra.category }}</span>
-                        {% endif %}
-                        <h3 class="news-preview-title">{{ post.title }}</h3>
-                        <p class="news-preview-desc">{{ post.description }}</p>
-                        <time class="news-preview-date" datetime="{{ post.date }}">{{ post.date | date(format="%B %d, %Y") }}</time>
-                    </a>
-                    {% endfor %}
-                </div>
-            </div>
-        </section>
-
         <!-- Final call to action -->
         <section id="get-started" class="section final-cta" aria-labelledby="getstarted-title">
             <div class="container">
                 <div class="final-cta-panel">
                     <span class="section-eyebrow">Join the beta</span>
-                    <h2 id="getstarted-title" class="final-cta-title">The network is live.<br>Come build it with us.</h2>
-                    <p class="final-cta-desc">Run your first Job in a minute, or bring an Island online. Building something that needs distributed inference? Our design partners work directly with the team on integration and custom Cargos.</p>
+                    <h2 id="getstarted-title" class="final-cta-title">The network is young.<br>Yours could be one of its first Islands.</h2>
+                    <p class="final-cta-desc">Send a first Job, or bring an Island online. Building something that needs distributed inference? Our design partners work directly with the team on integration and custom Cargos.</p>
                     <div class="hero-cta">
                         <a href="https://app.archipelag.io/auth/login" class="btn btn-tropical btn-lg">Create a free account <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
                         <a href="mailto:{{ config.extra.design_partner_email }}?subject=Design%20partner%20program" class="btn btn-secondary btn-lg">Become a design partner</a>

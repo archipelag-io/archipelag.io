@@ -8,7 +8,7 @@
   var root = document.querySelector('[data-job-journey]');
   if (!root) return;
 
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduceMotion = (window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('motion-off'));
 
   var ISLAND_ORDER = ['berlin', 'munich', 'hamburg', 'lisbon', 'oregon'];
 

@@ -6,7 +6,7 @@
   'use strict';
 
   if (!('IntersectionObserver' in window)) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if ((window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('motion-off'))) return;
 
   var TARGETS = [
     '.section-header', '.section-header-row', '.antigrid-card', '.audience-grid > *',

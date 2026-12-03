@@ -63,3 +63,9 @@ Jobs favor nearby compatible Islands. An optional preferred region is tried firs
 - [About](https://archipelag.io/about/)
 - [Security](https://archipelag.io/security/)
 - [Trust & Safety](https://archipelag.io/trust-safety/)
+
+## Key pages
+
+- [How it works](https://archipelag.io/how-it-works/): the network in eight chapters, in plain and technical words.
+- [Vision](https://archipelag.io/vision/): why now, what is built, what is unproven, project phases.
+- [Current status](https://archipelag.io/status/): canonical source for the product phase.

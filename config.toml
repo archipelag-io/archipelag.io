@@ -46,9 +46,9 @@ example_model = "gguf-qwen3.5-9b"
 
 # Navigation
 nav_items = [
-    { name = "Use AI", url = "/use" },
-    { name = "Run an Island", url = "/earn" },
-    { name = "Pricing", url = "/pricing" },
+    { name = "How it works", url = "/how-it-works/" },
+    { name = "Use AI", url = "/use/" },
+    { name = "Run an Island", url = "/earn/" },
 ]
 
 # Social links
