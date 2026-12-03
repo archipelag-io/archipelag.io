@@ -84,7 +84,7 @@ We implement appropriate technical and organizational measures to protect your i
 - **Transport Security**: Service and Island connections use encrypted transport
 - **Access Controls**: Authenticated access, scoped API keys, and ownership checks protect service functions
 - **Monitoring**: Operational metrics, health checks, and structured security logs support detection and investigation
-- **Software Security**: Dependency scanning, signed Cargo artifacts, registry controls, and sandbox profiles reduce platform risk
+- **Software Security**: Dependency scanning, registry controls, and sandbox profiles reduce platform risk
 - **Incident Response**: Documented procedures for security incident handling
 
 ## Data Retention

@@ -20,7 +20,7 @@ Archipelag.io is in **Phase 2**. Access is free and credits-only while the appro
 | Island payouts | Not enabled |
 | Primary launch use case | AI inference |
 | Compute contributors | Independently operated Islands |
-| Execution unit | Approved, signed Cargo |
+| Execution unit | Approved Cargo; signature enforcement is not on by default yet |
 | Placement | Compatible-Island matching with nearby-first and regional-policy signals |
 
 These statements describe the publicly supported product boundary. Source-code presence alone does not make a feature generally available or production-verified.

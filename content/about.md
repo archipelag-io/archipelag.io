@@ -9,7 +9,7 @@ description = "Archipelag.io is a local-first distributed compute fabric that ro
 
 We're building a practical alternative to sending every AI request to a distant hyperscale region. Consumers should be able to choose nearby compute, understand where a Job runs, and use regional placement controls when location matters.
 
-The launch use case is AI inference, but the fabric is designed for approved, signed Cargos beyond AI as well.
+The launch use case is AI inference, but the fabric is designed for approved Cargos beyond AI as well.
 
 ## How the Network Works
 
@@ -46,7 +46,7 @@ Experimental capabilities—including Multi-Island compute, workflow orchestrati
 
 ## Security & Privacy
 
-- Only approved, signed Cargos may execute.
+- Only approved Cargos from allowlisted registries may execute. Signature enforcement is not on by default yet.
 - Cargos run with resource limits and sandbox policies.
 - Traffic between Consumers, the Coordinator, and Islands is encrypted in transit.
 - Standard-mode Island software can access Job data while executing it. Experimental confidential-inference modes aim to provide stronger isolation on supported hardware.

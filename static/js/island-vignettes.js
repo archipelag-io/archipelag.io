@@ -20,7 +20,7 @@
       steps: [{ go: 'you>near', token: '?', tone: 'pink', t: 1.3 }, { work: 'near', t: 1.2 }, { go: 'near>you', token: '✓', tone: 'yellow', t: 1.3 }, { hold: 1, t: 0.8 }]
     },
     security: {
-      nodes: { cargo: [0, -32, 'cube', 'Signed', 'wire'], bad: [104, 44, 'cube', 'Unsigned', 'pink'], island: [264, -14, 'shield', 'Sandboxed', 'yellow'] },
+      nodes: { cargo: [0, -32, 'cube', 'Approved', 'wire'], bad: [104, 44, 'cube', 'Unknown', 'pink'], island: [264, -14, 'shield', 'Sandboxed', 'yellow'] },
       steps: [{ go: 'cargo>island', token: '✓', tone: 'wire', t: 1.4 }, { work: 'island', t: 1.1 }, { go: 'bad>island', token: '✕', tone: 'pink', t: 1.6, bounce: 1 }, { hold: 1, t: 0.7 }]
     },
     exchange: {

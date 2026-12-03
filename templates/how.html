@@ -41,8 +41,8 @@
         <section class="story-chapter" id="cargo" data-scene="cargo" aria-labelledby="cargo-t">
             <p class="story-num">3 of 8</p>
             <h2 id="cargo-t">Islands run approved Cargos, nothing else</h2>
-            <div class="depth-plain"><p>A Cargo is a sealed package that holds one model or task. We review it and sign it. An Island checks the signature before it runs anything, so nobody can send random code to your computer.</p></div>
-            <div class="depth-tech"><p>Container Cargos are verified with cosign and must come from an allowlisted registry. Execution applies a seccomp profile per sandbox tier with CPU, memory and time limits. Consumers submit input to a Cargo and never submit code.</p></div>
+            <div class="depth-plain"><p>A Cargo is a sealed package that holds one model or task. We approve each one before Islands can run it, so nobody can send random code to your computer.</p></div>
+            <div class="depth-tech"><p>Container Cargos must come from an allowlisted registry. Cosign signature verification exists in the Island software but is not enforced by default yet. Execution applies a seccomp profile per sandbox tier with CPU, memory and time limits. Consumers submit input to a Cargo and never submit code.</p></div>
         </section>
         <section class="story-chapter" id="placement" data-scene="placement" aria-labelledby="placement-t">
             <p class="story-num">4 of 8</p>

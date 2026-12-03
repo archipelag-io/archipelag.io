@@ -127,7 +127,7 @@
                         "name": "Is it safe to run Cargos on my machine?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "Archipelag.io reduces risk by allowing only approved, signed Cargos and applying sandbox and resource policies. Island operators should still review the security model and keep the Island software updated."
+                            "text": "Archipelag.io reduces risk by allowing only approved Cargos and applying sandbox and resource policies. Island operators should still review the security model and keep the Island software updated."
                         }
                     },
                     {
@@ -190,7 +190,7 @@
                     <div class="cargo-whatis-inner">
                         <div class="cargo-whatis-cols">
                             <div class="cargo-whatis-text">
-                                <p class="cargo-whatis-lead">A <strong>Cargo</strong> is a portable, signed unit of computation that runs on <a href="https://docs.archipelag.io/architecture/node-agent/">Islands</a> across the Archipelag.io network.</p>
+                                <p class="cargo-whatis-lead">A <strong>Cargo</strong> is a portable, approved unit of computation that runs on <a href="https://docs.archipelag.io/architecture/node-agent/">Islands</a> across the Archipelag.io network.</p>
                                 <p>Think of it as a shipping manifest for compute: an entry identifies an approved artifact, runtime, and resource requirements. A Consumer submits a Job, the Coordinator selects a compatible Island, and the Cargo executes inside the configured sandbox.</p>
                             </div>
                             <div class="cargo-whatis-diagram">
@@ -270,8 +270,8 @@
                     <div class="antigrid antigrid-3">
                         <article id="desktop" class="antigrid-card antigrid-principle">
                             <canvas class="island-vignette" data-island-scene="compute" aria-hidden="true"></canvas>
-                            <h3 class="principle-title">A computer with Docker</h3>
-                            <p class="principle-desc">Linux, macOS (Intel or Apple Silicon), or Windows, with Docker. An NVIDIA GPU is optional; 8&nbsp;GB+ VRAM unlocks larger GPU Cargos. Without one, your Island takes CPU-compatible Cargos.</p>
+                            <h3 class="principle-title">A computer</h3>
+                            <p class="principle-desc">Linux, macOS (Intel or Apple Silicon), or Windows. Chat models run without Docker; container Cargos need it. An NVIDIA GPU is optional; 8&nbsp;GB+ VRAM unlocks larger GPU Cargos. Without one, your Island takes CPU-compatible Cargos.</p>
                         </article>
 
                         <article class="antigrid-card antigrid-principle">
@@ -311,7 +311,7 @@
                     <div class="install-tab-panel" id="install-panel-unix" role="tabpanel" aria-labelledby="install-tab-unix" data-install-panel="unix">
                         <pre class="install-code"><code>curl -fsSL https://archipelag.io/install.sh | sh</code></pre>
                         <p class="text-sm text-secondary" style="margin-top: var(--space-3);">
-                            Downloads the binary, creates a config, and sets up your PATH. <a href="https://docs.archipelag.io/getting-started/for-hosts/">Full guide</a>
+                            Downloads the binary, creates a config, and sets up your PATH. Starter models need several GB of disk. <a href="https://docs.archipelag.io/getting-started/for-hosts/">Full guide</a>
                         </p>
                     </div>
 
@@ -324,7 +324,8 @@
 
                     <ol class="install-next" role="list">
                         <li><strong>Start the Island:</strong> <code>island --agent --config ~/.island/config.toml</code></li>
-                        <li><strong>Sign in</strong> at <a href="https://app.archipelag.io/host">app.archipelag.io/host</a> to see your Island, set availability, and choose asking prices.</li>
+                        <li><strong>Pair it.</strong> The Island prints a code that is valid for 10 minutes. Enter it at <a href="https://app.archipelag.io/pair">app.archipelag.io/pair</a>.</li>
+                        <li><strong>Wait for approval.</strong> The team approves new Islands by hand. Until then your Island is online but receives no Jobs.</li>
                         <li><strong>Leave it running.</strong> Jobs arrive whenever a nearby Consumer needs a Cargo your hardware can run.</li>
                     </ol>
                 </div>
@@ -385,7 +386,7 @@
                                     </div>
                                     <div>
                                         <span class="host-diagram-label">Job dispatched via NATS</span>
-                                        <span class="host-diagram-detail">Signed container image pulled from registry</span>
+                                        <span class="host-diagram-detail">Approved container image pulled from registry</span>
                                     </div>
                                 </div>
                                 <div class="host-diagram-arrow" aria-hidden="true">
@@ -430,7 +431,7 @@
                             <h3 class="preview-title">What happens on your machine</h3>
                             <p class="preview-desc">
                                 The Island software is a lightweight Rust binary that manages everything.
-                                It connects to the Coordinator via NATS, pulls signed container images when a Job arrives,
+                                It connects to the Coordinator via NATS, pulls approved container images when a Job arrives,
                                 runs them under strict sandboxing, and streams the output back.
                             </p>
                             <p class="preview-desc">
@@ -458,7 +459,7 @@
                             <ul class="preview-list" aria-label="Security layers" style="margin-bottom:0;">
                                 <li>
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                                    <span><strong>Signed images only</strong> &mdash; Cargo containers are cosign-verified before execution</span>
+                                    <span><strong>Approved registries only</strong> &mdash; Cargo containers must come from an allowlisted registry</span>
                                 </li>
                                 <li>
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
@@ -490,7 +491,7 @@
                                 Islands don't trust the code they run. The Coordinator is the authority on what's allowed.
                             </p>
                             <p class="preview-desc">
-                                In v1, the network only runs Cargos that we've reviewed, signed, and published.
+                                In v1, the network only runs Cargos that we've reviewed and published.
                                 There is no path for arbitrary user code to reach your machine.
                             </p>
                             <a href="/security" class="btn btn-secondary" style="margin-top:var(--space-4);">Read the security model</a>

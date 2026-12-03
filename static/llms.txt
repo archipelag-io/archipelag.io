@@ -19,7 +19,7 @@ Archipelag.io is in Phase 2. Access is free and credits-only while the approved 
 - **Island**: contributes compute by running the Archipelag.io Island software.
 - **Coordinator**: handles placement, dispatch, identity, accounting, and health.
 - **Job**: one unit of requested work.
-- **Cargo**: an approved signed package that performs Jobs. Code and API identifiers may still use `workload`.
+- **Cargo**: an approved package that performs Jobs. Code and API identifiers may still use `workload`.
 - **Karma**: an Island track record built from hours of successful compute and reduced by failures, timeouts, and disconnects.
 
 ## What can be tested
@@ -34,7 +34,7 @@ Execution depends on an approved artifact and a compatible online Island. Multi-
 
 ## Security and regional placement
 
-Archipelag.io reduces risk through approved signed Cargos, registry controls, sandboxing, resource policies, authentication, and execution records. Those controls do not eliminate all operator or platform risk.
+Archipelag.io reduces risk through approved Cargos, registry controls, sandboxing, resource policies, authentication, and execution records. Those controls do not eliminate all operator or platform risk.
 
 Jobs favor nearby compatible Islands. An optional preferred region is tried first, then neighbouring regions (strict enforcement is in development); this can support a Consumer's governance program. They are not, by themselves, a legal compliance or data-residency guarantee.
 

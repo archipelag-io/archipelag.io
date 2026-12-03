@@ -23,7 +23,7 @@ Archipelag.io is in **Phase 2**. Access is free and credits-only while the appro
 | Island | Contributes compute by running the Archipelag.io Island software. |
 | Coordinator | Control plane for placement, dispatch, identity, accounting, and health. |
 | Job | One unit of requested work. |
-| Cargo | An approved signed package that performs Jobs. Code and API identifiers may still use `workload`. |
+| Cargo | An approved package that performs Jobs. Code and API identifiers may still use `workload`. |
 | Karma | An Island track record: +1 per hour of successful compute, reduced by failures, timeouts, and disconnects. Islands need a minimum Karma before Jobs are credited. |
 
 ## Job flow
@@ -65,7 +65,7 @@ The following areas are under active validation and should not be described as g
 
 ## Security model
 
-Archipelag.io reduces risk through approved signed Cargos, registry controls, sandboxing, seccomp and resource policies where supported, authentication, and execution records. These controls do not eliminate all risk: Island operators secure the underlying machine, Consumers remain responsible for submitted data and generated results, and experimental privacy capabilities have narrower threat models.
+Archipelag.io reduces risk through approved Cargos, registry controls, sandboxing, seccomp and resource policies where supported, authentication, and execution records. These controls do not eliminate all risk: Island operators secure the underlying machine, Consumers remain responsible for submitted data and generated results, and experimental privacy capabilities have narrower threat models.
 
 Archipelag.io is not currently represented as SOC 2 or ISO 27001 certified. Security details and current boundaries are documented at https://archipelag.io/security/.
 
