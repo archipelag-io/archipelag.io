@@ -8,7 +8,7 @@
 
 $ErrorActionPreference = "Stop"
 
-$Repo = "archipelag-io/node-agent"
+$Repo = "archipelag-io/island"
 $InstallDir = if ($env:ISLAND_DIR) { $env:ISLAND_DIR } else { "$env:USERPROFILE\.island" }
 $BinDir = "$InstallDir\bin"
 $BinaryName = "island.exe"
@@ -57,25 +57,68 @@ function Get-LatestVersion {
 
 function Install-Binary($version) {
     $asset = "island-$version-windows-x86_64.exe"
-    $url = "https://github.com/$Repo/releases/download/v$version/$asset"
+    $base = "https://github.com/$Repo/releases/download/v$version"
+    $url = "$base/$asset"
 
     Write-Info "Downloading island v$version for windows-x86_64..."
 
     New-Item -ItemType Directory -Path $BinDir -Force | Out-Null
 
-    $outPath = "$BinDir\$BinaryName"
+    $tmpPath = Join-Path ([System.IO.Path]::GetTempPath()) "$asset.download"
     try {
-        Invoke-WebRequest -Uri $url -OutFile $outPath -UseBasicParsing
+        Invoke-WebRequest -Uri $url -OutFile $tmpPath -UseBasicParsing
     } catch {
         Write-Err "Download failed. Check that v$version has a Windows release at:`n  $url"
     }
 
+    # Refuse anything that does not match the published checksum.
+    try {
+        $sums = (Invoke-WebRequest -Uri "$base/checksums-$version.sha256" -UseBasicParsing).Content
+    } catch {
+        Remove-Item $tmpPath -Force -ErrorAction SilentlyContinue
+        Write-Err "No published checksums for v$version. Nothing was installed."
+    }
+    if ($sums -is [byte[]]) { $sums = [System.Text.Encoding]::UTF8.GetString($sums) }
+    $expected = $null
+    foreach ($line in ($sums -split "`n")) {
+        $parts = $line.Trim() -split '\s+'
+        if ($parts.Count -ge 2 -and $parts[1] -eq $asset) { $expected = $parts[0].ToLower() }
+    }
+    if (-not $expected) {
+        Remove-Item $tmpPath -Force -ErrorAction SilentlyContinue
+        Write-Err "No published checksum found for $asset. Nothing was installed."
+    }
+    $actual = (Get-FileHash -Path $tmpPath -Algorithm SHA256).Hash.ToLower()
+    if ($actual -ne $expected) {
+        Remove-Item $tmpPath -Force -ErrorAction SilentlyContinue
+        Write-Err "Checksum mismatch for $asset. Nothing was installed."
+    }
+    Write-Info "Checksum verified for $asset"
+
+    $outPath = "$BinDir\$BinaryName"
+    Move-Item -Path $tmpPath -Destination $outPath -Force
     Write-Info "Installed to $outPath"
+}
+
+# Pick a region from the Windows time zone; leave it out when unsure.
+function Get-GuessedRegion {
+    try { $zone = (Get-TimeZone).Id } catch { return $null }
+    switch ($zone) {
+        { $_ -in "FLE Standard Time" } { return "eu-north" }
+        { $_ -in "GMT Standard Time", "Romance Standard Time" } { return "eu-west" }
+        { $_ -in "W. Europe Standard Time", "Central Europe Standard Time", "Central European Standard Time" } { return "eu-central" }
+        { $_ -in "Eastern Standard Time" } { return "us-east" }
+        { $_ -in "Central Standard Time" } { return "us-central" }
+        { $_ -in "Pacific Standard Time" } { return "us-west" }
+        { $_ -in "Tokyo Standard Time", "Korea Standard Time" } { return "ap-northeast" }
+        { $_ -in "Singapore Standard Time", "AUS Eastern Standard Time" } { return "ap-southeast" }
+    }
+    return $null
 }
 
 function Test-Binary {
     try {
-        $null = & "$BinDir\$BinaryName" --help 2>&1
+        $null = & "$BinDir\$BinaryName" --version 2>&1
         Write-Info "Binary verified OK"
     } catch {
         Write-Warn "Binary may be blocked by Windows Defender SmartScreen."
@@ -93,6 +136,14 @@ function New-Config($version) {
     }
 
     $hostname = $env:COMPUTERNAME.ToLower()
+    $region = Get-GuessedRegion
+    if ($region) {
+        Write-Info "Region from your time zone: $region (change it in the config if wrong)"
+        $regionLine = "region = `"$region`""
+    } else {
+        Write-Warn "Could not tell your region from the time zone; set it in the config for better placement."
+        $regionLine = "# region = `"eu-central`"  # eu-north, eu-west, eu-central, us-east, us-central, us-west, ap-northeast, ap-southeast"
+    }
 
     Write-Info "Creating default config at $configFile"
     @"
@@ -101,7 +152,7 @@ function New-Config($version) {
 
 [host]
 name = "$hostname"
-region = "auto"
+$regionLine
 
 [coordinator]
 nats_url = "tls://island:f925ab35cc3c46e51af6bb9fb900ed47e16c940e4e196bc4@sail.archipelag.io:4222"
@@ -124,6 +175,7 @@ max_cached_images = 10
 [model_cache]
 max_cache_gb = 20
 
+# Downloads starter models that fit this machine (several GB). Set to false to skip.
 [preload]
 enabled = true
 
@@ -135,6 +187,13 @@ require_signature = false
 enabled = true
 require_digest = false
 "@ | Set-Content -Path $configFile -Encoding UTF8
+
+    # The config holds a credential: readable by this user only.
+    try {
+        & icacls $configFile /inheritance:r /grant:r "$($env:USERNAME):(R,W)" | Out-Null
+    } catch {
+        Write-Warn "Could not restrict access to $configFile."
+    }
 }
 
 function Set-UserPath {
@@ -162,6 +221,12 @@ function Write-Success($version) {
     Write-Host "    island --agent --config `"$InstallDir\config.toml`"" -ForegroundColor Cyan
     Write-Host ""
     Write-Host "  Note: open a new PowerShell window if 'island' is not recognized."
+    Write-Host ""
+    Write-Host "  Then:" -ForegroundColor White
+    Write-Host ""
+    Write-Host "    1. The Island prints a pairing code (valid for 10 minutes)."
+    Write-Host "       Enter it at https://app.archipelag.io/pair"
+    Write-Host "    2. The team approves new Islands by hand. Jobs arrive after that."
     Write-Host ""
     Write-Host "  Docs:    https://docs.archipelag.io/getting-started/for-hosts/"
     Write-Host "  Discord: https://discord.gg/vwUGXjXmsq"
