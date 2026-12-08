@@ -155,7 +155,7 @@ name = "$hostname"
 $regionLine
 
 [coordinator]
-nats_url = "tls://island:f925ab35cc3c46e51af6bb9fb900ed47e16c940e4e196bc4@sail.archipelag.io:4222"
+nats_url = "tls://sail.archipelag.io:4222"
 api_url = "https://app.archipelag.io"
 
 [workload]
@@ -188,7 +188,7 @@ enabled = true
 require_digest = false
 "@ | Set-Content -Path $configFile -Encoding UTF8
 
-    # The config holds a credential: readable by this user only.
+    # Keep the config private: readable by this user only.
     try {
         & icacls $configFile /inheritance:r /grant:r "$($env:USERNAME):(R,W)" | Out-Null
     } catch {
