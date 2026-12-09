@@ -1,7 +1,7 @@
 {
   "source": "https://app.archipelag.io/api/v1/cargos",
   "fetched_at": "2026-12-09",
-  "count": 148,
+  "count": 159,
   "formats": [
     {
       "key": "onnx",
@@ -14,14 +14,14 @@
       "count": 40
     },
     {
+      "key": "gguf",
+      "label": "GGUF",
+      "count": 30
+    },
+    {
       "key": "wasm",
       "label": "WASM",
       "count": 22
-    },
-    {
-      "key": "gguf",
-      "label": "GGUF",
-      "count": 19
     },
     {
       "key": "diffusers",
@@ -48,7 +48,7 @@
     {
       "key": "llm",
       "label": "Language models",
-      "count": 19
+      "count": 30
     },
     {
       "key": "image",
@@ -142,6 +142,86 @@
       "added": null
     },
     {
+      "slug": "gguf-gemma-4-12b",
+      "name": "Gemma 4 12B",
+      "description": "Google Gemma 4 12B — strong mid-range with tool use, 140+ languages",
+      "runtime_type": "llmcpp",
+      "format": "gguf",
+      "format_icon": "GGUF",
+      "format_label": "GGUF",
+      "category": "llm",
+      "requirement": "12 GB RAM",
+      "gpu": false,
+      "memory_mb": 12000,
+      "price": 1.5,
+      "api": "chat",
+      "added": "2026-12-09"
+    },
+    {
+      "slug": "gguf-gemma-4-26b-a4b",
+      "name": "Gemma 4 26B-A4B",
+      "description": "Google Gemma 4 26B MoE (4B active) — top agentic + multimodal, 140+ languages",
+      "runtime_type": "llmcpp",
+      "format": "gguf",
+      "format_icon": "GGUF",
+      "format_label": "GGUF",
+      "category": "llm",
+      "requirement": "23 GB RAM",
+      "gpu": false,
+      "memory_mb": 24000,
+      "price": 2.0,
+      "api": "chat",
+      "added": "2026-12-09"
+    },
+    {
+      "slug": "gguf-gemma-4-31b",
+      "name": "Gemma 4 31B",
+      "description": "Google Gemma 4 31B — largest Gemma, best quality, agentic + multimodal",
+      "runtime_type": "llmcpp",
+      "format": "gguf",
+      "format_icon": "GGUF",
+      "format_label": "GGUF",
+      "category": "llm",
+      "requirement": "31 GB RAM",
+      "gpu": false,
+      "memory_mb": 32000,
+      "price": 3.0,
+      "api": "chat",
+      "added": "2026-12-09"
+    },
+    {
+      "slug": "gguf-gemma-4-e2b",
+      "name": "Gemma 4 E2B",
+      "description": "Google Gemma 4 E2B — edge-efficient, 140+ languages, agentic",
+      "runtime_type": "llmcpp",
+      "format": "gguf",
+      "format_icon": "GGUF",
+      "format_label": "GGUF",
+      "category": "llm",
+      "requirement": "6 GB RAM",
+      "gpu": false,
+      "memory_mb": 6000,
+      "price": 0.3,
+      "api": "chat",
+      "added": "2026-12-09"
+    },
+    {
+      "slug": "gguf-gemma-4-e4b",
+      "name": "Gemma 4 E4B",
+      "description": "Google Gemma 4 E4B — best mid-range, multimodal + agentic, 140+ languages",
+      "runtime_type": "llmcpp",
+      "format": "gguf",
+      "format_icon": "GGUF",
+      "format_label": "GGUF",
+      "category": "llm",
+      "requirement": "8 GB RAM",
+      "gpu": false,
+      "memory_mb": 8000,
+      "price": 0.5,
+      "api": "chat",
+      "added": "2026-12-09"
+    },
+    {
       "slug": "gguf-glm-4-32b",
       "name": "GLM-4-32B",
       "description": "GLM-4 32B — strong coding and reasoning",
@@ -156,6 +236,22 @@
       "price": 2.0,
       "api": "chat",
       "added": null
+    },
+    {
+      "slug": "gguf-glm-4.7-flash",
+      "name": "GLM-4.7-Flash",
+      "description": "Z.ai GLM-4.7-Flash — fast mixture of experts for coding and agents",
+      "runtime_type": "llmcpp",
+      "format": "gguf",
+      "format_icon": "GGUF",
+      "format_label": "GGUF",
+      "category": "llm",
+      "requirement": "27 GB RAM",
+      "gpu": false,
+      "memory_mb": 28000,
+      "price": 2.0,
+      "api": "chat",
+      "added": "2026-12-09"
     },
     {
       "slug": "gguf-gpt-oss-20b",
@@ -174,20 +270,52 @@
       "added": null
     },
     {
-      "slug": "gguf-kimi-k3",
-      "name": "Kimi K3",
-      "description": "Moonshot Kimi K3 — 2.8T MoE (104B active), frontier open-weight. Datacenter-tier Islands only",
+      "slug": "gguf-granite-4.2-30b",
+      "name": "Granite 4.2 30B",
+      "description": "IBM Granite 4.2 30B — large dense reasoning model",
       "runtime_type": "llmcpp",
       "format": "gguf",
       "format_icon": "GGUF",
       "format_label": "GGUF",
       "category": "llm",
-      "requirement": "1024 GB RAM",
+      "requirement": "27 GB RAM",
       "gpu": false,
-      "memory_mb": 1048576,
-      "price": 25.0,
+      "memory_mb": 28000,
+      "price": 2.0,
       "api": "chat",
-      "added": null
+      "added": "2026-12-09"
+    },
+    {
+      "slug": "gguf-granite-4.2-3b",
+      "name": "Granite 4.2 3B",
+      "description": "IBM Granite 4.2 3B — compact reasoning and tool use",
+      "runtime_type": "llmcpp",
+      "format": "gguf",
+      "format_icon": "GGUF",
+      "format_label": "GGUF",
+      "category": "llm",
+      "requirement": "6 GB RAM",
+      "gpu": false,
+      "memory_mb": 6000,
+      "price": 0.3,
+      "api": "chat",
+      "added": "2026-12-09"
+    },
+    {
+      "slug": "gguf-granite-4.2-8b",
+      "name": "Granite 4.2 8B",
+      "description": "IBM Granite 4.2 8B — dependable mid-size reasoning",
+      "runtime_type": "llmcpp",
+      "format": "gguf",
+      "format_icon": "GGUF",
+      "format_label": "GGUF",
+      "category": "llm",
+      "requirement": "12 GB RAM",
+      "gpu": false,
+      "memory_mb": 12000,
+      "price": 1.0,
+      "api": "chat",
+      "added": "2026-12-09"
     },
     {
       "slug": "gguf-llama-3.1-8b",
@@ -236,6 +364,38 @@
       "price": 2.0,
       "api": "chat",
       "added": null
+    },
+    {
+      "slug": "gguf-nanbeige4.3-33b",
+      "name": "Nanbeige4.3 33B",
+      "description": "Nanbeige4.3 33B — strong reasoning with a long context",
+      "runtime_type": "llmcpp",
+      "format": "gguf",
+      "format_icon": "GGUF",
+      "format_label": "GGUF",
+      "category": "llm",
+      "requirement": "31 GB RAM",
+      "gpu": false,
+      "memory_mb": 32000,
+      "price": 2.0,
+      "api": "chat",
+      "added": "2026-12-09"
+    },
+    {
+      "slug": "gguf-nemotron-3.5-lightning-30b-a3b",
+      "name": "Nemotron 3.5 Lightning 30B-A3B",
+      "description": "NVIDIA Nemotron 3.5 Lightning — Mamba/MoE hybrid with on/off reasoning, 3B active",
+      "runtime_type": "llmcpp",
+      "format": "gguf",
+      "format_icon": "GGUF",
+      "format_label": "GGUF",
+      "category": "llm",
+      "requirement": "31 GB RAM",
+      "gpu": false,
+      "memory_mb": 32000,
+      "price": 2.0,
+      "api": "chat",
+      "added": "2026-12-09"
     },
     {
       "slug": "gguf-phi-4-mini",
@@ -364,6 +524,22 @@
       "price": 1.0,
       "api": "chat",
       "added": null
+    },
+    {
+      "slug": "gguf-qwen3.8-27b",
+      "name": "Qwen3.8-27B",
+      "description": "Qwen3.8 27B — dense hybrid-attention model, strong at coding and agentic work",
+      "runtime_type": "llmcpp",
+      "format": "gguf",
+      "format_icon": "GGUF",
+      "format_label": "GGUF",
+      "category": "llm",
+      "requirement": "23 GB RAM",
+      "gpu": false,
+      "memory_mb": 24000,
+      "price": 2.0,
+      "api": "chat",
+      "added": "2026-12-09"
     },
     {
       "slug": "gguf-tinyllama-mobile",
