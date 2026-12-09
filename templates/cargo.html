@@ -146,21 +146,66 @@
                 </div>
 
                 <div class="cargo-toolbar">
-                    <div class="cargo-result-count"><strong id="cargo-count">{{ catalog.count }}</strong> Cargos</div>
+                    <div class="cargo-result-count" aria-live="polite"><strong id="cargo-count">{{ catalog.count }}</strong> Cargos</div>
+                    <div class="cargo-toolbar-controls">
+                        <label class="cargo-control">
+                            <span>Fits in</span>
+                            <select id="cargo-fits" aria-label="Show Cargos that fit in this much memory">
+                                <option value="">Any memory</option>
+                                <option value="2048">2 GB</option>
+                                <option value="4096">4 GB</option>
+                                <option value="8192">8 GB</option>
+                                <option value="16384">16 GB</option>
+                                <option value="32768">32 GB</option>
+                                <option value="65536">64 GB</option>
+                            </select>
+                        </label>
+                        <label class="cargo-control">
+                            <span>Sort</span>
+                            <select id="cargo-sort" aria-label="Sort Cargos">
+                                <option value="">By use case</option>
+                                <option value="name">Name</option>
+                                <option value="small">Smallest first</option>
+                                <option value="large">Largest first</option>
+                                <option value="new">Newest first</option>
+                            </select>
+                        </label>
+                    </div>
                 </div>
 
                 <div class="cargo-list" id="cargo-grid">
                     {%- for c in catalog.cargos %}
-                    <div class="cargo-row" data-format="{{ c.format }}" data-category="{{ c.category }}" data-maintainer="official" data-search="{{ c.name | lower }} {{ c.slug }} {{ c.description | lower }} {{ c.format_label | lower }} {{ c.category }}">
-                        <div class="cargo-row-icon icon-{{ c.format }}">{{ c.format_icon }}</div>
-                        <div class="cargo-row-content">
-                            <div class="cargo-row-title">{{ c.name }}<span class="cargo-badge badge-official">Official</span></div>
-                            {%- if c.description %}
-                            <div class="cargo-row-desc">{{ c.description }}</div>
-                            {%- endif %}
-                            <div class="cargo-row-tags"><span class="cargo-tag cargo-tag-slug">{{ c.slug }}</span>{% if c.requirement %}<span class="cargo-tag"><span class="cargo-tag-dot"></span>{{ c.requirement }}</span>{% endif %}<span class="cargo-tag"><span class="cargo-tag-dot"></span>{% if c.gpu %}GPU required{% elif c.format == "webgpu" %}Runs in the browser{% elif c.format == "coreml" %}iPhone &amp; iPad{% elif c.format == "gguf" or c.format == "diffusers" or c.format == "exo" %}GPU optional{% else %}CPU{% endif %}</span></div>
+                    <article class="cargo-row" id="{{ c.slug }}" data-index="{{ loop.index0 }}" data-slug="{{ c.slug }}" data-name="{{ c.name }}" data-format="{{ c.format }}" data-category="{{ c.category }}" data-memory="{{ c.memory_mb }}" data-added="{{ c.added | default(value='') }}" data-api="{{ c.api }}" data-maintainer="official" data-search="{{ c.name | lower }} {{ c.slug }} {{ c.description | lower }} {{ c.format_label | lower }} {{ c.category }}">
+                        <button type="button" class="cargo-row-head" aria-expanded="false" aria-controls="cargo-detail-{{ c.slug }}">
+                            <span class="cargo-row-icon icon-{{ c.format }}" aria-hidden="true">{{ c.format_icon }}</span>
+                            <span class="cargo-row-content">
+                                <span class="cargo-row-title">{{ c.name }}<span class="cargo-badge badge-official">Official</span></span>
+                                {%- if c.description %}
+                                <span class="cargo-row-desc">{{ c.description }}</span>
+                                {%- endif %}
+                                <span class="cargo-row-tags"><span class="cargo-tag cargo-tag-slug">{{ c.slug }}</span>{% if c.requirement %}<span class="cargo-tag"><span class="cargo-tag-dot"></span>{{ c.requirement }}</span>{% endif %}<span class="cargo-tag"><span class="cargo-tag-dot"></span>{% if c.gpu %}GPU required{% elif c.format == "webgpu" %}Runs in the browser{% elif c.format == "coreml" %}iPhone &amp; iPad{% elif c.format == "gguf" or c.format == "diffusers" or c.format == "exo" %}GPU optional{% else %}CPU{% endif %}</span></span>
+                            </span>
+                            <svg class="cargo-row-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="cargo-detail" id="cargo-detail-{{ c.slug }}" hidden>
+                            <dl class="cargo-detail-facts">
+                                <div><dt>Cargo ID</dt><dd><code>{{ c.slug }}</code></dd></div>
+                                <div><dt>Format</dt><dd>{{ c.format_label }}</dd></div>
+                                <div><dt>Island needs</dt><dd>{{ c.requirement | default(value="Very little memory") }}{% if c.gpu %}, a GPU{% endif %}</dd></div>
+                                {%- if c.price %}<div><dt>Price</dt><dd>{{ c.price }} credits per Job</dd></div>{% endif %}
+                            </dl>
+                            <div class="cargo-detail-usage">
+                                <div class="cargo-detail-label">{% if c.api == "chat" %}Call it with the OpenAI-compatible chat API{% else %}Submit a Job through the API{% endif %}</div>
+                                <pre class="cargo-snippet"><code></code></pre>
+                            </div>
+                            <div class="cargo-detail-actions">
+                                <a class="btn btn-tropical btn-sm" href="{{ config.extra.app_base_url }}/cargo/{{ c.slug }}">Try it in the app</a>
+                                <button type="button" class="btn btn-secondary btn-sm" data-copy="snippet">Copy example</button>
+                                <button type="button" class="btn btn-secondary btn-sm" data-copy="link">Copy link</button>
+                                <a class="cargo-detail-doc" href="https://docs.archipelag.io/api/endpoints/">API reference</a>
+                            </div>
                         </div>
-                    </div>
+                    </article>
                     {%- endfor %}
                 </div>
 
@@ -168,7 +213,7 @@
                 <div id="cargo-empty" class="cargo-empty" style="display: none;">
                     <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
                     <p>No cargos match your filters.</p>
-                    <button class="btn btn-secondary btn-sm" onclick="document.querySelector('[data-filter-format=all]').click(); document.querySelector('[data-filter-category=all]').click(); document.querySelector('[data-filter-maintainer=all]').click(); document.getElementById('cargo-search').value=''; document.getElementById('cargo-search').dispatchEvent(new Event('input'));">Clear filters</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="cargo-clear">Clear filters</button>
                 </div>
 
             </main>

@@ -49,6 +49,7 @@ nav_items = [
     { name = "How it works", url = "/how-it-works/" },
     { name = "Use AI", url = "/use/" },
     { name = "Run an Island", url = "/earn/" },
+    { name = "Models", url = "/cargo/" },
 ]
 
 # Social links
