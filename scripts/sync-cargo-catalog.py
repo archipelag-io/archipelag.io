@@ -51,6 +51,26 @@ def fetch(base_url, query=""):
         return json.load(resp)["cargos"]
 
 
+def price(value):
+    """Credits per Job as a number (the API sends a decimal string)."""
+    try:
+        return float(value) if value is not None else None
+    except (TypeError, ValueError):
+        return None
+
+
+def with_added_dates(cargos, previous, today):
+    """Keep each Cargo's first-seen date across syncs, so the page can mark new ones.
+
+    Cargos already in the previous snapshot keep its date (None for those listed
+    before dates were recorded); Cargos new to the catalog get today's date.
+    """
+    known = {c["slug"]: c.get("added") for c in previous}
+    for cargo in cargos:
+        cargo["added"] = known[cargo["slug"]] if cargo["slug"] in known else today
+    return cargos
+
+
 def size_label(mb):
     if not mb:
         return None
@@ -80,6 +100,12 @@ def build(base_url):
             "category": category_of.get(cargo["slug"], "utility"),
             "requirement": f"{vram} VRAM" if vram else (f"{ram} RAM" if ram else None),
             "gpu": bool(cargo.get("required_vram_mb")),
+            # Memory the Island needs, in MB: VRAM for GPU Cargos, RAM otherwise.
+            # The page's "Fits in" filter and size sort use it.
+            "memory_mb": cargo.get("required_vram_mb") or cargo.get("required_ram_mb") or 0,
+            "price": price(cargo.get("price_per_job")),
+            # LLMs answer on the OpenAI-compatible chat endpoint; everything else is a Job
+            "api": "chat" if runtime == "llmcpp" else "job",
         })
 
     order = list(CATEGORIES)
@@ -113,10 +139,11 @@ def main():
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
 
-    cargos = build(args.base_url.rstrip("/"))
+    current = json.loads(OUTPUT.read_text())["cargos"] if OUTPUT.exists() else []
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    cargos = with_added_dates(build(args.base_url.rstrip("/")), current, today)
 
     if args.check:
-        current = json.loads(OUTPUT.read_text())["cargos"] if OUTPUT.exists() else []
         if current != cargos:
             print(f"data/cargos.json is stale: {len(current)} saved vs {len(cargos)} live")
             return 1
@@ -125,7 +152,7 @@ def main():
 
     snapshot = {
         "source": f"{args.base_url.rstrip('/')}/api/v1/cargos",
-        "fetched_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+        "fetched_at": today,
         "count": len(cargos),
         **facets(cargos),
         "cargos": cargos,

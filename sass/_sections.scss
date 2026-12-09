@@ -732,7 +732,7 @@ html.light .header-logo img { filter: none; }
 
 .header-nav {
   display: none;
-  @media (min-width: 960px) { display: flex; align-items: center; gap: var(--space-8); margin-left: auto; margin-right: var(--space-6); }
+  @media (min-width: 1080px) { display: flex; align-items: center; gap: var(--space-8); margin-left: auto; margin-right: var(--space-6); }
 }
 
 .nav-link {
@@ -970,7 +970,7 @@ html.light .nav-dropdown-chevron {
   border: none;
   cursor: pointer;
   color: var(--text);
-  @media (min-width: 960px) { display: none; }
+  @media (min-width: 1080px) { display: none; }
   svg { width: 24px; height: 24px; }
 }
 
