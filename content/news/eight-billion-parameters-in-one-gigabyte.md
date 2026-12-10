@@ -6,6 +6,7 @@ date = 2026-05-09
 [extra]
 category = "Technical"
 author = "Raffael Schneider"
+image = "/og/eight-billion-parameters-in-one-gigabyte.png"
 +++
 
 The compression curve hit something interesting this spring. PrismML's [Bonsai-8B](https://huggingface.co/collections/prism-ml/bonsai) — a Q1_0-quantized derivative of Qwen3-8B — packs 8.19 billion parameters into **1.07 GiB on disk** and roughly 2.4 GB at runtime. That's ~1.125 bits per weight. For comparison, Q4_K_M (the GGUF quant most LLM tooling defaults to) is ~4.5 bits/weight; fp16 is 16. Going from Q4 to Q1_0 means a model that needed a 5-7 GB working set now needs ~2.4 GB.

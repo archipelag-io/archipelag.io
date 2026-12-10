@@ -7,6 +7,7 @@ draft = false
 [extra]
 category = "Announcement"
 author = "Raffael Schneider"
+image = "/og/phase-2-building-the-catalog.png"
 +++
 
 Two weeks ago, on the 13th of June, Z.ai open-sourced [GLM-5.2](https://huggingface.co/zai-org/GLM-5.2) under an MIT license. Not a research preview. Not a weights-available-but-look-but-don't-touch arrangement. A plain MIT license — the same four paragraphs that govern half the software you use every day — stapled to what is now the strongest open-weight language model in the world.
