@@ -2,11 +2,13 @@
 """Snapshot the public Cargo catalog into data/cargos.json.
 
 The /cargo page renders from this file at build time, so the website lists
-exactly the Cargos the Coordinator reports as enabled and approved. Run it
-with `mise run cargo:sync` and commit the result.
+exactly the Cargos the Coordinator reports as enabled and approved. The Deploy
+workflow runs it daily and commits the result when the catalog changed; run
+it by hand with `mise run cargo:sync`.
 
-Usage: sync-cargo-catalog.py [--base-url URL] [--check]
-  --check  exit 1 if data/cargos.json differs from production (no write)
+Usage: sync-cargo-catalog.py [--base-url URL] [--check] [--allow-shrink]
+  --check         exit 1 if data/cargos.json differs from production (no write)
+  --allow-shrink  accept a live catalog under half the size of the saved one
 """
 
 import argparse
@@ -137,6 +139,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--base-url", default=DEFAULT_BASE_URL)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--allow-shrink", action="store_true")
     args = parser.parse_args()
 
     current = json.loads(OUTPUT.read_text())["cargos"] if OUTPUT.exists() else []
@@ -148,6 +151,19 @@ def main():
             print(f"data/cargos.json is stale: {len(current)} saved vs {len(cargos)} live")
             return 1
         print(f"data/cargos.json is current ({len(cargos)} Cargos)")
+        return 0
+
+    # An outage or a broken API response must not empty the public page
+    if not cargos or (len(cargos) * 2 < len(current) and not args.allow_shrink):
+        print(
+            f"Refusing to replace {len(current)} saved Cargos with {len(cargos)} live ones; "
+            "rerun with --allow-shrink if the catalog really shrank",
+            file=sys.stderr,
+        )
+        return 2
+
+    if current == cargos and OUTPUT.exists():
+        print(f"data/cargos.json is current ({len(cargos)} Cargos); not rewritten")
         return 0
 
     snapshot = {

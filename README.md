@@ -152,8 +152,12 @@ Activated via `.dark` class on `<html>`. Theme preference stored in `localStorag
 ## Cargo Catalog Data
 
 `/cargo` renders from `data/cargos.json`, a snapshot of the Coordinator's public
-`GET /api/v1/cargos` endpoint (enabled and approved Cargos only). Refresh it
-before a release and commit the result:
+`GET /api/v1/cargos` endpoint (enabled and approved Cargos only). The Deploy
+workflow refreshes it every day at 05:17 UTC: when the catalog changed, it
+commits the new snapshot to `main` and redeploys; otherwise it does nothing.
+The sync refuses to replace the snapshot with an empty catalog, or one under
+half its size (`--allow-shrink` overrides). To refresh by hand, run the workflow
+from the Actions tab, or:
 
 ```bash
 mise run cargo:sync    # write data/cargos.json from production
