@@ -1,7 +1,7 @@
 {
   "source": "https://app.archipelag.io/api/v1/cargos",
-  "fetched_at": "2026-12-11",
-  "count": 119,
+  "fetched_at": "2026-12-12",
+  "count": 117,
   "formats": [
     {
       "key": "onnx",
@@ -29,14 +29,14 @@
       "count": 9
     },
     {
-      "key": "containers",
-      "label": "Containers",
-      "count": 4
-    },
-    {
       "key": "coreml",
       "label": "CoreML",
       "count": 3
+    },
+    {
+      "key": "containers",
+      "label": "Containers",
+      "count": 2
     },
     {
       "key": "exo",
@@ -53,7 +53,7 @@
     {
       "key": "image",
       "label": "Image",
-      "count": 15
+      "count": 14
     },
     {
       "key": "audio",
@@ -73,7 +73,7 @@
     {
       "key": "utility",
       "label": "Utility",
-      "count": 36
+      "count": 35
     }
   ],
   "cargos": [
@@ -618,22 +618,6 @@
       "gpu": false,
       "memory_mb": 1024,
       "price": 0.1,
-      "api": "job",
-      "added": null
-    },
-    {
-      "slug": "sd-mock",
-      "name": "Stable Diffusion (Mock)",
-      "description": "Mock image generation for testing",
-      "runtime_type": "container",
-      "format": "containers",
-      "format_icon": "OCI",
-      "format_label": "Containers",
-      "category": "image",
-      "requirement": "512 MB RAM",
-      "gpu": false,
-      "memory_mb": 512,
-      "price": 0.5,
       "api": "job",
       "added": null
     },
@@ -1534,20 +1518,36 @@
       "added": null
     },
     {
-      "slug": "image-gen",
-      "name": "Image Generation",
-      "description": "Generate images from text prompts using Stable Diffusion",
+      "slug": "resize",
+      "name": "Image Resize",
+      "description": "Resize images with various interpolation methods",
       "runtime_type": "container",
       "format": "containers",
       "format_icon": "OCI",
       "format_label": "Containers",
       "category": "utility",
-      "requirement": null,
+      "requirement": "512 MB RAM",
       "gpu": false,
-      "memory_mb": 0,
-      "price": 0.01,
+      "memory_mb": 512,
+      "price": 0.05,
       "api": "job",
-      "added": null
+      "added": "2026-12-12"
+    },
+    {
+      "slug": "json-to-types",
+      "name": "JSON to Types",
+      "description": "Generate TypeScript/Python/Go types from JSON samples",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "512 MB RAM",
+      "gpu": false,
+      "memory_mb": 512,
+      "price": 0.05,
+      "api": "job",
+      "added": "2026-12-12"
     },
     {
       "slug": "wasm-json",
@@ -1610,38 +1610,6 @@
       "gpu": false,
       "memory_mb": 8192,
       "price": 2.0,
-      "api": "job",
-      "added": null
-    },
-    {
-      "slug": "llm-chat",
-      "name": "LLM Chat (Mistral 7B)",
-      "description": "Real LLM inference using Mistral 7B with llama.cpp",
-      "runtime_type": "container",
-      "format": "containers",
-      "format_icon": "OCI",
-      "format_label": "Containers",
-      "category": "utility",
-      "requirement": null,
-      "gpu": false,
-      "memory_mb": 0,
-      "price": 1.0,
-      "api": "job",
-      "added": null
-    },
-    {
-      "slug": "llm-chat-mock",
-      "name": "LLM Chat (Mock)",
-      "description": "Mock LLM for testing - instant responses",
-      "runtime_type": "container",
-      "format": "containers",
-      "format_icon": "OCI",
-      "format_label": "Containers",
-      "category": "utility",
-      "requirement": "512 MB RAM",
-      "gpu": false,
-      "memory_mb": 512,
-      "price": 0.1,
       "api": "job",
       "added": null
     },
