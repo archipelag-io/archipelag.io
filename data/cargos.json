@@ -1,12 +1,17 @@
 {
   "source": "https://app.archipelag.io/api/v1/cargos",
-  "fetched_at": "2026-12-13",
-  "count": 121,
+  "fetched_at": "2026-12-14",
+  "count": 148,
   "formats": [
     {
       "key": "onnx",
       "label": "ONNX",
       "count": 45
+    },
+    {
+      "key": "containers",
+      "label": "Containers",
+      "count": 33
     },
     {
       "key": "gguf",
@@ -27,11 +32,6 @@
       "key": "webgpu",
       "label": "WebGPU (browser)",
       "count": 9
-    },
-    {
-      "key": "containers",
-      "label": "Containers",
-      "count": 6
     },
     {
       "key": "coreml",
@@ -73,7 +73,7 @@
     {
       "key": "utility",
       "label": "Utility",
-      "count": 39
+      "count": 66
     }
   ],
   "cargos": [
@@ -1390,6 +1390,86 @@
       "added": null
     },
     {
+      "slug": "audio-convert",
+      "name": "Audio Convert",
+      "description": "Convert audio between formats (mp3, wav, flac, ogg, aac)",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "1 GB RAM",
+      "gpu": false,
+      "memory_mb": 1024,
+      "price": 0.2,
+      "api": "job",
+      "added": "2026-12-14"
+    },
+    {
+      "slug": "audio-merge",
+      "name": "Audio Merge",
+      "description": "Merge multiple audio files into one",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "1 GB RAM",
+      "gpu": false,
+      "memory_mb": 1024,
+      "price": 0.2,
+      "api": "job",
+      "added": "2026-12-14"
+    },
+    {
+      "slug": "normalize-audio",
+      "name": "Audio Normalize",
+      "description": "Normalize audio volume levels",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "1 GB RAM",
+      "gpu": false,
+      "memory_mb": 1024,
+      "price": 0.1,
+      "api": "job",
+      "added": "2026-12-14"
+    },
+    {
+      "slug": "audio-split",
+      "name": "Audio Split",
+      "description": "Split audio files by silence detection or timestamps",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "1 GB RAM",
+      "gpu": false,
+      "memory_mb": 1024,
+      "price": 0.2,
+      "api": "job",
+      "added": "2026-12-14"
+    },
+    {
+      "slug": "barcode",
+      "name": "Barcode Generator",
+      "description": "Generate barcodes and QR codes as PNG or SVG, or read them from an image",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "512 MB RAM",
+      "gpu": false,
+      "memory_mb": 512,
+      "price": 0.05,
+      "api": "job",
+      "added": "2026-12-14"
+    },
+    {
       "slug": "wasm-base64",
       "name": "Base64 (WASM)",
       "description": "Encode and decode Base64 strings",
@@ -1404,6 +1484,22 @@
       "price": 0.01,
       "api": "job",
       "added": null
+    },
+    {
+      "slug": "format-code",
+      "name": "Code Formatter",
+      "description": "Format source code: Python, SQL, JavaScript, TypeScript, JSON, HTML, CSS, Markdown, YAML and more",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "512 MB RAM",
+      "gpu": false,
+      "memory_mb": 512,
+      "price": 0.05,
+      "api": "job",
+      "added": "2026-12-14"
     },
     {
       "slug": "diffusers-cogvideo-x-2b",
@@ -1470,6 +1566,22 @@
       "added": null
     },
     {
+      "slug": "docx-extract",
+      "name": "DOCX Extract",
+      "description": "Extract text and metadata from DOCX files",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "512 MB RAM",
+      "gpu": false,
+      "memory_mb": 512,
+      "price": 0.1,
+      "api": "job",
+      "added": "2026-12-14"
+    },
+    {
       "slug": "wasm-echo",
       "name": "Echo (WASM)",
       "description": "Simple echo workload for testing WASM runtime",
@@ -1484,6 +1596,38 @@
       "price": 0.01,
       "api": "job",
       "added": null
+    },
+    {
+      "slug": "blur-face",
+      "name": "Face Blur",
+      "description": "Detect and blur faces in images for privacy",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "2 GB RAM",
+      "gpu": false,
+      "memory_mb": 2048,
+      "price": 0.3,
+      "api": "job",
+      "added": "2026-12-14"
+    },
+    {
+      "slug": "gif-make",
+      "name": "GIF Maker",
+      "description": "Create animated GIFs from images or video clips",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "1 GB RAM",
+      "gpu": false,
+      "memory_mb": 1024,
+      "price": 0.2,
+      "api": "job",
+      "added": "2026-12-14"
     },
     {
       "slug": "wasm-hash",
@@ -1518,6 +1662,22 @@
       "added": null
     },
     {
+      "slug": "html-to-pdf",
+      "name": "HTML to PDF",
+      "description": "Convert HTML content to PDF documents",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "1 GB RAM",
+      "gpu": false,
+      "memory_mb": 1024,
+      "price": 0.2,
+      "api": "job",
+      "added": "2026-12-14"
+    },
+    {
       "slug": "compress-image",
       "name": "Image Compress",
       "description": "Compress images with quality control (JPEG, PNG, WebP)",
@@ -1548,6 +1708,38 @@
       "price": 0.05,
       "api": "job",
       "added": "2026-12-13"
+    },
+    {
+      "slug": "image-diff",
+      "name": "Image Diff",
+      "description": "Compare two images and highlight differences",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "1 GB RAM",
+      "gpu": false,
+      "memory_mb": 1024,
+      "price": 0.1,
+      "api": "job",
+      "added": "2026-12-14"
+    },
+    {
+      "slug": "image-metadata",
+      "name": "Image Metadata",
+      "description": "Extract EXIF metadata and GPS position from images, or strip it",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "256 MB RAM",
+      "gpu": false,
+      "memory_mb": 256,
+      "price": 0.02,
+      "api": "job",
+      "added": "2026-12-14"
     },
     {
       "slug": "resize",
@@ -1678,6 +1870,22 @@
       "added": null
     },
     {
+      "slug": "markdown-to-pdf",
+      "name": "Markdown to PDF",
+      "description": "Convert Markdown to styled PDF documents",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "1 GB RAM",
+      "gpu": false,
+      "memory_mb": 1024,
+      "price": 0.2,
+      "api": "job",
+      "added": "2026-12-14"
+    },
+    {
       "slug": "wasm-markdown-toc",
       "name": "Markdown TOC (WASM)",
       "description": "Generate table of contents from Markdown headings",
@@ -1740,6 +1948,70 @@
       "price": 0.5,
       "api": "job",
       "added": null
+    },
+    {
+      "slug": "noise-remove",
+      "name": "Noise Remove",
+      "description": "Remove background noise from audio recordings",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "1 GB RAM",
+      "gpu": false,
+      "memory_mb": 1024,
+      "price": 0.3,
+      "api": "job",
+      "added": "2026-12-14"
+    },
+    {
+      "slug": "ocr",
+      "name": "OCR",
+      "description": "Extract English text from images using optical character recognition",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "2 GB RAM",
+      "gpu": false,
+      "memory_mb": 2048,
+      "price": 0.3,
+      "api": "job",
+      "added": "2026-12-14"
+    },
+    {
+      "slug": "pdf-extract",
+      "name": "PDF Extract",
+      "description": "Extract text, tables, and images from PDF files",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "1 GB RAM",
+      "gpu": false,
+      "memory_mb": 1024,
+      "price": 0.2,
+      "api": "job",
+      "added": "2026-12-14"
+    },
+    {
+      "slug": "pdf-merge",
+      "name": "PDF Merge",
+      "description": "Merge multiple PDF files into one document",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "512 MB RAM",
+      "gpu": false,
+      "memory_mb": 512,
+      "price": 0.1,
+      "api": "job",
+      "added": "2026-12-14"
     },
     {
       "slug": "wasm-qrcode",
@@ -1822,6 +2094,22 @@
       "added": null
     },
     {
+      "slug": "colorize",
+      "name": "Sepia Tint",
+      "description": "Give grayscale images a warm sepia tint (a fixed colour mapping, not AI colorization)",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "512 MB RAM",
+      "gpu": false,
+      "memory_mb": 512,
+      "price": 0.5,
+      "api": "job",
+      "added": "2026-12-14"
+    },
+    {
       "slug": "wasm-slug",
       "name": "Slug (WASM)",
       "description": "Generate URL-safe slugs from text",
@@ -1836,6 +2124,38 @@
       "price": 0.01,
       "api": "job",
       "added": null
+    },
+    {
+      "slug": "crop-smart",
+      "name": "Smart Crop",
+      "description": "Intelligently crop images to focus on subjects",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "1 GB RAM",
+      "gpu": false,
+      "memory_mb": 1024,
+      "price": 0.1,
+      "api": "job",
+      "added": "2026-12-14"
+    },
+    {
+      "slug": "svg-optimize",
+      "name": "SVG Optimize",
+      "description": "Optimize and minify SVG files",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "256 MB RAM",
+      "gpu": false,
+      "memory_mb": 256,
+      "price": 0.02,
+      "api": "job",
+      "added": "2026-12-14"
     },
     {
       "slug": "svg-to-png",
@@ -1934,6 +2254,86 @@
       "added": null
     },
     {
+      "slug": "video-clip",
+      "name": "Video Clip",
+      "description": "Extract clips from video files by timestamp",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "2 GB RAM",
+      "gpu": false,
+      "memory_mb": 2048,
+      "price": 0.3,
+      "api": "job",
+      "added": "2026-12-14"
+    },
+    {
+      "slug": "video-compress",
+      "name": "Video Compress",
+      "description": "Compress video files with quality control",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "4 GB RAM",
+      "gpu": false,
+      "memory_mb": 4096,
+      "price": 0.5,
+      "api": "job",
+      "added": "2026-12-14"
+    },
+    {
+      "slug": "video-subtitle",
+      "name": "Video Subtitle",
+      "description": "Burn subtitles into video files (SRT, WebVTT, ASS)",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "1 GB RAM",
+      "gpu": false,
+      "memory_mb": 1024,
+      "price": 0.5,
+      "api": "job",
+      "added": "2026-12-14"
+    },
+    {
+      "slug": "video-thumbnail",
+      "name": "Video Thumbnail",
+      "description": "Generate thumbnail images from video files",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "1 GB RAM",
+      "gpu": false,
+      "memory_mb": 1024,
+      "price": 0.1,
+      "api": "job",
+      "added": "2026-12-14"
+    },
+    {
+      "slug": "video-transcode",
+      "name": "Video Transcode",
+      "description": "Transcode video between formats (H.264, H.265, VP9, AV1)",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "2 GB RAM",
+      "gpu": false,
+      "memory_mb": 2048,
+      "price": 1.0,
+      "api": "job",
+      "added": "2026-12-14"
+    },
+    {
       "slug": "diffusers-wan2.1-t2v-1.3b",
       "name": "Wan2.1-T2V-1.3B",
       "description": "Wan-AI text-to-video 1.3B (lightweight)",
@@ -1982,6 +2382,22 @@
       "added": null
     },
     {
+      "slug": "watermark",
+      "name": "Watermark",
+      "description": "Add text or image watermarks to images",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "512 MB RAM",
+      "gpu": false,
+      "memory_mb": 512,
+      "price": 0.05,
+      "api": "job",
+      "added": "2026-12-14"
+    },
+    {
       "slug": "coreml-whisperkit",
       "name": "WhisperKit (CoreML)",
       "description": "On-device speech-to-text on iPhone via CoreML",
@@ -1996,6 +2412,22 @@
       "price": 0.3,
       "api": "job",
       "added": null
+    },
+    {
+      "slug": "xlsx-parse",
+      "name": "XLSX Parse",
+      "description": "Parse Excel spreadsheets to JSON",
+      "runtime_type": "container",
+      "format": "containers",
+      "format_icon": "OCI",
+      "format_label": "Containers",
+      "category": "utility",
+      "requirement": "512 MB RAM",
+      "gpu": false,
+      "memory_mb": 512,
+      "price": 0.1,
+      "api": "job",
+      "added": "2026-12-14"
     },
     {
       "slug": "wasm-yaml",
