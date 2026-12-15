@@ -71,3 +71,10 @@ default_theme = "light"
 [markdown]
 smart_punctuation = true
 bottom_footnotes = true
+
+# Code blocks get CSS classes (z-*) from our own theme in highlighting/.
+# The colours for light and dark mode live in sass/_code.scss.
+[markdown.highlighting]
+theme = "archipelag"
+style = "class"
+extra_themes = ["highlighting/archipelag.json"]

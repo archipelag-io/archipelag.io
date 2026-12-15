@@ -1,0 +1,45 @@
+{
+  "name": "archipelag",
+  "type": "light",
+  "colors": {
+    "editor.background": "#f8fafc",
+    "editor.foreground": "#1e293b"
+  },
+  "tokenColors": [
+    {
+      "name": "Comment",
+      "scope": ["comment", "punctuation.definition.comment", "string.comment"],
+      "settings": { "foreground": "#64748b", "fontStyle": "italic" }
+    },
+    {
+      "name": "Keyword",
+      "scope": ["keyword", "storage", "storage.type", "storage.modifier", "keyword.control", "keyword.operator.new", "keyword.operator.expression", "keyword.operator.logical.python", "variable.language", "support.type.primitive"],
+      "settings": { "foreground": "#0f766e" }
+    },
+    {
+      "name": "String",
+      "scope": ["string", "string.quoted", "string.template", "punctuation.definition.string", "constant.other.symbol"],
+      "settings": { "foreground": "#b45309" }
+    },
+    {
+      "name": "Number and constant",
+      "scope": ["constant.numeric", "constant.language", "constant.character", "constant.other", "support.constant", "variable.other.constant"],
+      "settings": { "foreground": "#6d28d9" }
+    },
+    {
+      "name": "Function",
+      "scope": ["entity.name.function", "support.function", "meta.function-call entity.name.function", "entity.name.type", "entity.name.class", "support.class", "support.type.property-name", "meta.object-literal.key"],
+      "settings": { "foreground": "#0f172a", "fontStyle": "bold" }
+    },
+    {
+      "name": "Punctuation",
+      "scope": ["punctuation", "meta.brace", "keyword.operator", "punctuation.separator", "punctuation.terminator"],
+      "settings": { "foreground": "#64748c" }
+    },
+    {
+      "name": "Shell variable",
+      "scope": ["variable.other.normal.shell", "variable.other.positional.shell", "punctuation.definition.variable.shell", "variable.parameter"],
+      "settings": { "foreground": "#0e7490" }
+    }
+  ]
+}
