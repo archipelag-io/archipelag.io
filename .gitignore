@@ -4,3 +4,6 @@ public/
 scripts/og-images/node_modules/
 scripts/og-images/package-lock.json
 comms-drafts/
+
+# Written by zola build for the class-based highlighter; colours live in sass/_brand.scss
+static/giallo.css
