@@ -310,7 +310,7 @@ html.light .phase-note-label { background: #dbeafe; color: #1d4ed8; }
   min-width: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  background: #0d0d0d;
+  background: #0b1220;
   box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
   overflow: hidden;
 
@@ -326,14 +326,15 @@ html.light .phase-note-label { background: #dbeafe; color: #1d4ed8; }
 
   code { font-family: inherit; }
 
-  .code-comment { color: #737373; }
-  .code-keyword { color: #00ffdd; }
-  .code-string { color: #ff8ed0; }
+  // Same colours as the dark code-block palette in _brand.scss
+  .code-comment { color: #94a3b8; font-style: italic; }
+  .code-keyword { color: #5eead4; }
+  .code-string { color: #fcd34d; }
 }
 
 // The code sample keeps a dark editor look in light mode too
 html.light .code-window {
-  border-color: #262626;
+  border-color: #1e293b;
   box-shadow: 0 30px 60px -30px rgba(15, 23, 42, 0.35);
 }
 
@@ -342,8 +343,8 @@ html.light .code-window {
   align-items: center;
   gap: var(--space-4);
   padding: var(--space-3) var(--space-4);
-  border-bottom: 1px solid #1f1f1f;
-  background: #121212;
+  border-bottom: 1px solid #1e293b;
+  background: #0f172a;
 }
 
 .code-window-dots {
