@@ -114,83 +114,6 @@
             letter-spacing: 0.05em;
         }
 
-        /* ── Featured grid ── */
-        .newsroom-featured {
-            padding-bottom: var(--space-16);
-            border-bottom: 1px solid var(--border);
-        }
-        .featured-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: var(--space-6);
-        }
-        @media (min-width: 768px) {
-            .featured-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-            .featured-grid .featured-card:first-child {
-                grid-column: 1 / -1;
-            }
-            .featured-card:first-child .featured-card-title {
-                font-size: var(--text-3xl);
-            }
-            .featured-card:first-child .featured-card-desc {
-                display: block;
-            }
-        }
-        .featured-card {
-            display: block;
-            padding: var(--space-8);
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border);
-            background: var(--surface-1);
-            text-decoration: none;
-            color: inherit;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-        .featured-card:hover {
-            border-color: var(--text-secondary);
-            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
-        }
-        html:not(.light) .featured-card:hover {
-            box-shadow: 0 4px 24px rgba(0,0,0,0.3);
-        }
-        .featured-card-meta {
-            display: flex;
-            align-items: center;
-            gap: var(--space-3);
-            margin-bottom: var(--space-3);
-        }
-        .featured-card-date {
-            font-size: var(--text-sm);
-            color: var(--text-secondary);
-        }
-        .featured-card-badge {
-            font-size: 0.7rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            padding: 0.15rem 0.6rem;
-            border-radius: 2rem;
-            background: rgba(13,148,136,0.12);
-            color: var(--accent);
-        }
-        .featured-card-title {
-            font-family: var(--font-brand);
-            font-size: var(--text-2xl);
-            font-weight: 400;
-            line-height: 1.3;
-            margin: 0;
-        }
-        .featured-card-desc {
-            display: none;
-            font-family: var(--font-subline);
-            font-size: var(--text-base);
-            color: var(--text-secondary);
-            margin-top: var(--space-3);
-            line-height: 1.6;
-        }
-
         /* ── News list (table-style) ── */
         .newsroom-list {
             padding: var(--space-12) 0 var(--space-20);
@@ -332,19 +255,30 @@
         <!-- Featured Posts -->
         <section class="newsroom-featured" aria-label="Featured news">
             <div class="container">
-                <div class="featured-grid">
-                    {% for page in section.pages | slice(end=6) %}
-                    <a href="{{ page.permalink }}" class="featured-card" itemscope itemtype="https://schema.org/BlogPosting">
-                        <div class="featured-card-meta">
-                            <time class="featured-card-date" datetime="{{ page.date }}" itemprop="datePublished">
-                                {{ page.date | date(format="%b %d, %Y") }}
-                            </time>
-                            <span class="featured-card-badge">{{ page.extra.category | default(value="Blog") }}</span>
+                <div class="news-grid">
+                    {% for page in section.pages | slice(end=5) %}
+                    {%- set card_image = page.extra.image | default(value="") %}
+                    {%- if not card_image %}
+                        {%- set og = get_image_metadata(path="og/" ~ page.slug ~ ".png", allow_missing=true) %}
+                        {%- if og %}{% set card_image = "/og/" ~ page.slug ~ ".png" %}{% endif %}
+                    {%- endif %}
+                    <a href="{{ page.permalink }}" class="news-card card-link{% if loop.first %} news-card-lead{% endif %}" itemscope itemtype="https://schema.org/BlogPosting">
+                        <div class="news-card-media">
+                            {%- if card_image %}
+                            <img src="{{ card_image }}" alt="" width="1200" height="630" loading="{% if loop.first %}eager{% else %}lazy{% endif %}" decoding="async" itemprop="image">
+                            {%- endif %}
                         </div>
-                        <h2 class="featured-card-title" itemprop="headline">{{ page.title }}</h2>
-                        {% if page.description %}
-                        <p class="featured-card-desc" itemprop="description">{{ page.description }}</p>
-                        {% endif %}
+                        <div class="news-card-body">
+                            <span class="news-chip">{{ page.extra.category | default(value="Blog") }}</span>
+                            <h2 class="news-card-title" itemprop="headline">{{ page.title }}</h2>
+                            {%- if page.description %}
+                            <p class="news-card-desc" itemprop="description">{{ page.description }}</p>
+                            {%- endif %}
+                            <p class="news-card-meta">
+                                <time datetime="{{ page.date }}" itemprop="datePublished">{{ page.date | date(format="%b %d, %Y") }}</time>
+                                {%- if page.reading_time %}<span aria-hidden="true">&middot;</span><span>{{ page.reading_time }} min read</span>{% endif %}
+                            </p>
+                        </div>
                         <meta itemprop="author" content="{{ config.extra.author }}">
                     </a>
                     {% endfor %}
