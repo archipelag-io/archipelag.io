@@ -257,16 +257,16 @@
             <div class="container">
                 <div class="news-grid">
                     {% for page in section.pages | slice(end=5) %}
-                    {%- set card_image = page.extra.image | default(value="") %}
-                    {%- if not card_image %}
-                        {%- set og = get_image_metadata(path="og/" ~ page.slug ~ ".png", allow_missing=true) %}
-                        {%- if og %}{% set card_image = "/og/" ~ page.slug ~ ".png" %}{% endif %}
-                    {%- endif %}
+                    {#- A spot illustration per category (no text, unlike the social cards) #}
+                    {%- set cat = page.extra.category | default(value="Blog") %}
+                    {%- if cat == "Product" %}{% set scene = "cargo" %}
+                    {%- elif cat == "Technical" %}{% set scene = "architecture" %}
+                    {%- elif cat == "Announcement" %}{% set scene = "beacon" %}
+                    {%- elif cat == "Perspective" %}{% set scene = "distance" %}
+                    {%- else %}{% set scene = "compute" %}{% endif %}
                     <a href="{{ page.permalink }}" class="news-card card-link{% if loop.first %} news-card-lead{% endif %}" itemscope itemtype="https://schema.org/BlogPosting">
-                        <div class="news-card-media">
-                            {%- if card_image %}
-                            <img src="{{ card_image }}" alt="" width="1200" height="630" loading="{% if loop.first %}eager{% else %}lazy{% endif %}" decoding="async" itemprop="image">
-                            {%- endif %}
+                        <div class="news-card-media" aria-hidden="true">
+                            <canvas class="island-vignette" data-island-scene="{{ scene }}"></canvas>
                         </div>
                         <div class="news-card-body">
                             <span class="news-chip">{{ page.extra.category | default(value="Blog") }}</span>
