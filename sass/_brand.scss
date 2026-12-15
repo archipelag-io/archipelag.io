@@ -331,6 +331,28 @@ pre.giallo,
   &.is-copied { color: var(--code-keyword); }
 }
 
+// Tabs inside a code head (one panel per language)
+.codeblock .code-panel > pre { margin: 0; }
+.code-tabs { display: flex; align-items: stretch; height: 100%; gap: var(--space-1); margin-left: calc(-1 * var(--space-2)); }
+.code-tab {
+  position: relative;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--code-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover { color: var(--code-text); }
+  &[aria-selected="true"] {
+    color: var(--code-text);
+    &::after { content: ''; position: absolute; left: var(--space-2); right: var(--space-2); bottom: -1px; height: 2px; border-radius: 2px; background: var(--code-keyword); }
+  }
+  &:focus-visible { outline-offset: -2px; border-radius: 4px; }
+}
+
 // Syntax colours (class output from Zola's highlighter, theme in highlighting/)
 .z-code { color: var(--code-text); }
 .z-comment, .z-string.z-comment, .z-punctuation.z-definition.z-comment { color: var(--code-comment); font-style: italic; }

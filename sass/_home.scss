@@ -1047,3 +1047,88 @@ html:has([data-page-nav]:not([hidden])) { scroll-padding-top: 128px; }
     .footer-heading { margin-bottom: var(--space-3); }
   }
 }
+
+// Hero API snippet ------------------------------------------------------------
+
+.hero-snippet {
+  margin: var(--space-8) 0 0;
+  max-width: 560px;
+  box-shadow: 0 12px 32px -20px rgb(15 23 42 / 0.35);
+  border-radius: var(--card-radius);
+
+  pre.giallo { font-size: 0.75rem; line-height: 1.65; padding-bottom: var(--space-4); }
+
+  @media (min-width: 900px) { pre.giallo { font-size: 0.78rem; } }
+}
+
+// The network today -----------------------------------------------------------
+
+.network-today { padding: var(--space-8) 0 0; }
+
+.network-today-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  margin-bottom: var(--space-4);
+
+  .section-eyebrow { margin: 0; }
+}
+
+.network-today-date {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+
+  a { color: var(--link); font-family: var(--font-brand); font-size: var(--text-sm); font-weight: 500; text-decoration: none; &:hover { text-decoration: underline; text-underline-offset: 3px; } }
+}
+
+.network-today-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  background: var(--card-bg);
+  overflow: hidden;
+
+  > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: var(--space-1);
+    padding: var(--space-5) var(--space-6);
+  }
+  > div + div { border-left: 1px solid var(--card-border); }
+
+  dd {
+    margin: 0;
+    font-family: var(--font-brand);
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+
+  dt {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.02em;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr 1fr;
+    > div:nth-child(3) { border-left: 0; }
+    > div:nth-child(n + 3) { border-top: 1px solid var(--card-border); }
+    > div { padding: var(--space-4) var(--space-5); }
+    dd { font-size: var(--text-2xl); }
+  }
+}
+
+// Pathfinder labels are metadata: mono
+.paths-who { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.02em; }
