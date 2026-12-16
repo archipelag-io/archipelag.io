@@ -23,6 +23,7 @@
 @import 'home';
 @import 'explainers';
 @import 'journey';
+@import 'news';
 
 // ============================================
 // RESET (from design system)
@@ -419,3 +420,6 @@ html.light .theme-toggle .icon-moon { display: block; }
   background: var(--accent-muted);
   color: var(--text);
 }
+
+// Shared brand components (buttons, cards, code, type). Last, so it wins.
+@import 'brand';

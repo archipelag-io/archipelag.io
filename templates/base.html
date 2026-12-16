@@ -272,7 +272,7 @@
             </nav>
             <div class="mobile-menu-actions">
                 <a href="https://app.archipelag.io/playground" class="btn btn-tropical w-full">Run a Job</a>
-                <a href="https://app.archipelag.io/auth/login" class="btn btn-secondary w-full">Log In</a>
+                <a href="https://app.archipelag.io/auth/login" class="btn btn-secondary w-full">Log in</a>
             </div>
         </div>
     </header>
@@ -530,5 +530,6 @@
     </script>
     {% block scripts %}{% endblock scripts %}
     <script src="{{ get_url(path='js/reveal.js', cachebust=true) }}" defer></script>
+    <script src="{{ get_url(path='js/code-blocks.js', cachebust=true) }}" defer></script>
 </body>
 </html>

@@ -176,16 +176,16 @@ html.light .btn-tropical { color: #ffffff; }
 }
 
 .install-code {
-  background: var(--surface-1);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: var(--card-radius);
   padding: var(--space-4) var(--space-6);
   font-family: var(--font-mono, 'IBM Plex Mono', monospace);
   font-size: var(--text-sm);
   overflow-x: auto;
-  color: var(--text);
+  color: var(--code-text);
 
-  code { background: none; padding: 0; }
+  code { background: none; border: 0; padding: 0; color: inherit; }
 }
 
 // Cards
@@ -1113,9 +1113,9 @@ html.light .island-vignette {
 
 // Code syntax highlighting
 .code-block {
-  .code-comment { color: var(--text-tertiary); }
-  .code-keyword { color: var(--accent); }
-  .code-string { color: var(--accent-pink); }
+  .code-comment { color: var(--code-comment); font-style: italic; }
+  .code-keyword { color: var(--code-keyword); }
+  .code-string { color: var(--code-string); }
 }
 
 // Host diagram (section 06)

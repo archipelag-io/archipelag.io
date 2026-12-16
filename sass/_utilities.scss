@@ -74,7 +74,7 @@
 
 // Prose styling for content pages
 .prose {
-  max-width: 65ch;
+  max-width: 68ch;
   color: var(--text);
   font-family: var(--font-brand);
   font-size: var(--text-base);
@@ -82,9 +82,10 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-brand);
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.2;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
     margin-top: 2em;
     margin-bottom: 0.75em;
     color: var(--text);
@@ -92,28 +93,22 @@
 
   h1 { font-size: var(--text-3xl); margin-top: 0; }
   h2 { font-size: var(--text-2xl); }
-  h3 { font-size: var(--text-xl); }
+  h3 { font-size: var(--text-xl); letter-spacing: -0.01em; }
 
   p { margin-bottom: 1.5em; }
 
   a {
-    color: var(--accent);
+    color: var(--link);
     text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 4px;
-    &:hover { color: var(--accent-light); text-decoration-thickness: 2px; }
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    &:hover { color: var(--link-hover); }
   }
 
   ul, ol { padding-left: 1.5em; margin-bottom: 1.5em; }
   li { margin-bottom: 0.5em; }
 
-  // Lead paragraph — first paragraph in an article gets subline treatment
-  > p:first-child {
-    font-family: var(--font-subline);
-    font-size: var(--text-lg);
-    color: var(--text-secondary);
-    line-height: 1.7;
-  }
+  // Lead paragraph: the first paragraph of an article (sized in _brand.scss)
 
   blockquote {
     border-left: 3px solid var(--accent);
@@ -124,24 +119,7 @@
     color: var(--text-secondary);
   }
 
-  code {
-    font-family: var(--font-body);
-    font-size: 0.9em;
-    background: var(--bg-subtle);
-    padding: 0.2em 0.4em;
-    border-radius: var(--radius-sm);
-  }
-
-  pre {
-    background: var(--surface-1);
-    color: var(--text-secondary);
-    padding: var(--space-4);
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border);
-    overflow-x: auto;
-    margin: 1.5em 0;
-    code { background: transparent; padding: 0; }
-  }
+  // code and pre: see _brand.scss
 
   hr {
     border: none;

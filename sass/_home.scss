@@ -310,7 +310,7 @@ html.light .phase-note-label { background: #dbeafe; color: #1d4ed8; }
   min-width: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  background: #0d0d0d;
+  background: #0b1220;
   box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
   overflow: hidden;
 
@@ -326,14 +326,15 @@ html.light .phase-note-label { background: #dbeafe; color: #1d4ed8; }
 
   code { font-family: inherit; }
 
-  .code-comment { color: #737373; }
-  .code-keyword { color: #00ffdd; }
-  .code-string { color: #ff8ed0; }
+  // Same colours as the dark code-block palette in _brand.scss
+  .code-comment { color: #94a3b8; font-style: italic; }
+  .code-keyword { color: #5eead4; }
+  .code-string { color: #fcd34d; }
 }
 
 // The code sample keeps a dark editor look in light mode too
 html.light .code-window {
-  border-color: #262626;
+  border-color: #1e293b;
   box-shadow: 0 30px 60px -30px rgba(15, 23, 42, 0.35);
 }
 
@@ -342,8 +343,8 @@ html.light .code-window {
   align-items: center;
   gap: var(--space-4);
   padding: var(--space-3) var(--space-4);
-  border-bottom: 1px solid #1f1f1f;
-  background: #121212;
+  border-bottom: 1px solid #1e293b;
+  background: #0f172a;
 }
 
 .code-window-dots {
@@ -837,9 +838,12 @@ html.light .lab-chips .lab-chip-prototype { color: #b91c1c; border-color: #fecac
   font-weight: 700;
 }
 
-// Small phones: the header can't fit logo, theme toggle, Run a Job and the menu
-// button, so Run a Job moves into the mobile menu (see base.html)
-@media (max-width: 400px) {
+// Phones: logo, theme toggle, Run a Job and the menu button need about 452px.
+// Below 480px Run a Job moves into the mobile menu (see base.html), otherwise
+// the theme toggle runs into the wordmark on the larger iPhones (428-440px).
+.header-logo { flex-shrink: 0; }
+
+@media (max-width: 479px) {
   .header-actions .nav-dropdown { display: none; }
 }
 
@@ -1047,3 +1051,88 @@ html:has([data-page-nav]:not([hidden])) { scroll-padding-top: 128px; }
     .footer-heading { margin-bottom: var(--space-3); }
   }
 }
+
+// Hero API snippet ------------------------------------------------------------
+
+.hero-snippet {
+  margin: var(--space-8) 0 0;
+  max-width: 560px;
+  box-shadow: 0 12px 32px -20px rgb(15 23 42 / 0.35);
+  border-radius: var(--card-radius);
+
+  pre.giallo { font-size: 0.75rem; line-height: 1.65; padding-bottom: var(--space-4); }
+
+  @media (min-width: 900px) { pre.giallo { font-size: 0.78rem; } }
+}
+
+// The network today -----------------------------------------------------------
+
+.network-today { padding: var(--space-8) 0 0; }
+
+.network-today-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  margin-bottom: var(--space-4);
+
+  .section-eyebrow { margin: 0; }
+}
+
+.network-today-date {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+
+  a { color: var(--link); font-family: var(--font-brand); font-size: var(--text-sm); font-weight: 500; text-decoration: none; &:hover { text-decoration: underline; text-underline-offset: 3px; } }
+}
+
+.network-today-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  background: var(--card-bg);
+  overflow: hidden;
+
+  > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: var(--space-1);
+    padding: var(--space-5) var(--space-6);
+  }
+  > div + div { border-left: 1px solid var(--card-border); }
+
+  dd {
+    margin: 0;
+    font-family: var(--font-brand);
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+
+  dt {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.02em;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr 1fr;
+    > div:nth-child(3) { border-left: 0; }
+    > div:nth-child(n + 3) { border-top: 1px solid var(--card-border); }
+    > div { padding: var(--space-4) var(--space-5); }
+    dd { font-size: var(--text-2xl); }
+  }
+}
+
+// Pathfinder labels are metadata: mono
+.paths-who { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.02em; }

@@ -1,0 +1,43 @@
+# Hero API snippet on the home page. MODEL is replaced with
+# config.extra.example_model, which must be an enabled Cargo (data/cargos.json).
+# Same calls as the docs quickstarts (curl, Python, Node.js).
+
+[[snippets]]
+id = "curl"
+label = "curl"
+code = '''
+```sh
+curl https://app.archipelag.io/api/v1/chat/completions \
+  -H "Authorization: Bearer $ARCHIPELAG_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "MODEL",
+       "messages": [{"role": "user", "content": "Hello!"}]}'
+```
+'''
+
+[[snippets]]
+id = "python"
+label = "Python"
+code = '''
+```python
+import os
+from archipelag import Client
+
+client = Client(api_key=os.environ["ARCHIPELAG_API_KEY"])
+result = client.chat("Hello!", workload="MODEL")
+print(result.content)
+```
+'''
+
+[[snippets]]
+id = "javascript"
+label = "JavaScript"
+code = '''
+```javascript
+import { Archipelag } from "@archipelag/sdk";
+
+const client = new Archipelag({ apiKey: process.env.ARCHIPELAG_API_KEY });
+const result = await client.chat("Hello!", { workload: "MODEL" });
+console.log(result.content);
+```
+'''
