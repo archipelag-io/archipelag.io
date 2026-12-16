@@ -838,9 +838,12 @@ html.light .lab-chips .lab-chip-prototype { color: #b91c1c; border-color: #fecac
   font-weight: 700;
 }
 
-// Small phones: the header can't fit logo, theme toggle, Run a Job and the menu
-// button, so Run a Job moves into the mobile menu (see base.html)
-@media (max-width: 400px) {
+// Phones: logo, theme toggle, Run a Job and the menu button need about 452px.
+// Below 480px Run a Job moves into the mobile menu (see base.html), otherwise
+// the theme toggle runs into the wordmark on the larger iPhones (428-440px).
+.header-logo { flex-shrink: 0; }
+
+@media (max-width: 479px) {
   .header-actions .nav-dropdown { display: none; }
 }
 
