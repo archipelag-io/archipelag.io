@@ -53,4 +53,4 @@ island --agent --config ~/.island/config.toml
 
 The Island prints a code. Enter it at [app.archipelag.io/pair](https://app.archipelag.io/pair), and leave the Island running while you wait for approval. The [guide for Island owners](https://docs.archipelag.io/getting-started/for-hosts/) covers Windows and running it in the background.
 
-Already have an Island? Run the install command again to get version 0.12.4, then restart it. The [changelog](https://github.com/archipelag-io/island/blob/main/CHANGELOG.md) has the details.
+Already have an Island? Run the install command again to get the latest version, then restart it. The [changelog](https://github.com/archipelag-io/island/blob/main/CHANGELOG.md) has the details.
