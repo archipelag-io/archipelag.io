@@ -705,6 +705,15 @@ html.light .cargo-tag-gpu {
   color: #fbbf24;
 }
 
+.badge-soon {
+  background: rgba(120, 113, 108, 0.16);
+  color: var(--text-secondary);
+}
+
+.cargo-detail-soon {
+  color: var(--text-secondary);
+}
+
 .badge-certified {
   background: rgba(59, 130, 246, 0.12);
   color: #60a5fa;
