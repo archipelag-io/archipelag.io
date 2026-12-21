@@ -108,6 +108,8 @@ def build(base_url):
             "price": price(cargo.get("price_per_job")),
             # LLMs answer on the OpenAI-compatible chat endpoint; everything else is a Job
             "api": "chat" if runtime == "llmcpp" else "job",
+            # False for models that no Island software can run yet
+            "runnable": cargo.get("runnable", True),
         })
 
     order = list(CATEGORIES)

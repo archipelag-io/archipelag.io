@@ -175,11 +175,12 @@
 
                 <div class="cargo-list" id="cargo-grid">
                     {%- for c in catalog.cargos %}
+                    {%- set runnable = c.runnable | default(value=true) %}
                     <article class="cargo-row" id="{{ c.slug }}" data-index="{{ loop.index0 }}" data-slug="{{ c.slug }}" data-name="{{ c.name }}" data-format="{{ c.format }}" data-category="{{ c.category }}" data-memory="{{ c.memory_mb }}" data-added="{{ c.added | default(value='') }}" data-api="{{ c.api }}" data-maintainer="official" data-search="{{ c.name | lower }} {{ c.slug }} {{ c.description | lower }} {{ c.format_label | lower }} {{ c.category }}">
                         <button type="button" class="cargo-row-head" aria-expanded="false" aria-controls="cargo-detail-{{ c.slug }}">
                             <span class="cargo-row-icon icon-{{ c.format }}" aria-hidden="true">{{ c.format_icon }}</span>
                             <span class="cargo-row-content">
-                                <span class="cargo-row-title">{{ c.name }}<span class="cargo-badge badge-official">Official</span></span>
+                                <span class="cargo-row-title">{{ c.name }}{% if not runnable %}<span class="cargo-badge badge-soon">Coming soon</span>{% endif %}<span class="cargo-badge badge-official">Official</span></span>
                                 {%- if c.description %}
                                 <span class="cargo-row-desc">{{ c.description }}</span>
                                 {%- endif %}
@@ -194,13 +195,19 @@
                                 <div><dt>Island needs</dt><dd>{{ c.requirement | default(value="Very little memory") }}{% if c.gpu %}, a GPU{% endif %}</dd></div>
                                 {%- if c.price %}<div><dt>Price</dt><dd>{{ c.price }} credits per Job</dd></div>{% endif %}
                             </dl>
+                            {%- if runnable %}
                             <div class="cargo-detail-usage">
                                 <div class="cargo-detail-label">{% if c.api == "chat" %}Call it with the OpenAI-compatible chat API{% else %}Submit a Job through the API{% endif %}</div>
                                 <pre class="cargo-snippet"><code></code></pre>
                             </div>
+                            {%- else %}
+                            <p class="cargo-detail-soon">Islands can't run this model yet.</p>
+                            {%- endif %}
                             <div class="cargo-detail-actions">
+                                {%- if runnable %}
                                 <a class="btn btn-tropical btn-sm" href="{{ config.extra.app_base_url }}/cargo/{{ c.slug }}">Try it in the app</a>
                                 <button type="button" class="btn btn-secondary btn-sm" data-copy="snippet">Copy example</button>
+                                {%- endif %}
                                 <button type="button" class="btn btn-secondary btn-sm" data-copy="link">Copy link</button>
                                 <a class="cargo-detail-doc" href="https://docs.archipelag.io/api/endpoints/">API reference</a>
                             </div>
