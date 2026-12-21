@@ -35,6 +35,16 @@
       nodes: { reg: [0, 0, 'stack', 'Registry', 'wire'], island: [180, 10, 'chip', 'Island', 'yellow'] },
       steps: [{ work: 'reg', t: 0.9 }, { go: 'reg>island', token: '✓', tone: 'wire', t: 1.4 }, { work: 'island', t: 1.3 }, { hold: 1, t: 0.6 }]
     },
+    // One catalog for computers of every size
+    catalog: {
+      nodes: { reg: [0, 6, 'stack', 'Catalog', 'wire'], a: [135, -16, 'phone', 'Phone', 'yellow'], b: [265, 22, 'desk', 'Laptop', 'yellow'], c: [400, -10, 'tower', 'Workstation', 'yellow'] },
+      steps: [{ go: 'reg>a', token: '✓', tone: 'wire', t: 1.1 }, { work: 'a', t: 0.7 }, { go: 'reg>b', token: '✓', tone: 'wire', t: 1.1 }, { work: 'b', t: 0.7 }, { go: 'reg>c', token: '✓', tone: 'wire', t: 1.4 }, { work: 'c', t: 0.7 }, { hold: 1, t: 0.5 }]
+    },
+    // A program sends a file to a tool and gets the result back
+    code: {
+      nodes: { app: [0, 0, 'desk', 'Your code', 'pink'], tool: [170, 12, 'cube', 'Tool', 'yellow'] },
+      steps: [{ go: 'app>tool', token: '{}', tone: 'pink', t: 1.2 }, { work: 'tool', t: 1.2 }, { go: 'tool>app', token: '✓', tone: 'yellow', t: 1.2 }, { hold: 1, t: 0.6 }]
+    },
     architecture: {
       nodes: { you: [0, 10, 'person', 'Consumer', 'pink'], coord: [140, -6, 'tower', 'Coordinator', 'wire'], nats: [280, 10, 'relay', 'NATS', 'wire'], a: [420, -24, 'chip', 'Islands', 'yellow'], b: [520, 34, 'chip', '', 'yellow'] },
       steps: [{ go: 'you>coord', token: '?', tone: 'pink', t: 1 }, { work: 'coord', t: 0.7 }, { go: 'coord>nats', token: '?', tone: 'wire', t: 0.9 }, { go: 'nats>a', token: '?', tone: 'wire', t: 0.9 }, { work: 'a', t: 1 }, { go: 'a>nats', token: '✓', tone: 'yellow', t: 0.8 }, { go: 'nats>coord', token: '✓', tone: 'yellow', t: 0.8 }, { go: 'coord>you', token: '✓', tone: 'yellow', t: 0.9 }, { hold: 1, t: 0.6 }]

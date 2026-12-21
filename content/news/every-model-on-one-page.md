@@ -7,6 +7,7 @@ date = 2026-12-10
 category = "Product"
 author = "Raffael Schneider"
 image = "/og/every-model-on-one-page.png"
+scene = "catalog"
 +++
 
 Which models can I use on Archipelag.io, and which can my machine run? Until now the honest answer was "sign in and look around". Now it is one page: [archipelag.io/cargo](/cargo/).

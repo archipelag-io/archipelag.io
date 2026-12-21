@@ -257,13 +257,14 @@
             <div class="container">
                 <div class="news-grid">
                     {% for page in section.pages | slice(end=5) %}
-                    {#- A spot illustration per category (no text, unlike the social cards) #}
+                    {#- A spot illustration: the post's own (extra.scene, a name from island-vignettes.js) or one per category #}
                     {%- set cat = page.extra.category | default(value="Blog") %}
                     {%- if cat == "Product" %}{% set scene = "cargo" %}
                     {%- elif cat == "Technical" %}{% set scene = "architecture" %}
                     {%- elif cat == "Announcement" %}{% set scene = "beacon" %}
                     {%- elif cat == "Perspective" %}{% set scene = "distance" %}
                     {%- else %}{% set scene = "compute" %}{% endif %}
+                    {%- if page.extra.scene %}{% set scene = page.extra.scene %}{% endif %}
                     <a href="{{ page.permalink }}" class="news-card card-link{% if loop.first %} news-card-lead{% endif %}" itemscope itemtype="https://schema.org/BlogPosting">
                         <div class="news-card-media" aria-hidden="true">
                             <canvas class="island-vignette" data-island-scene="{{ scene }}"></canvas>
