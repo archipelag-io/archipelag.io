@@ -7,6 +7,7 @@ date = 2026-04-16
 category = "Technical"
 author = "Raffael Schneider"
 image = "/og/your-phone-is-an-island.png"
+scene = "mobile"
 +++
 
 > **Editorial update, August 15, 2026:** This article describes an engineering demonstration, not general mobile-Island availability or a production performance guarantee. Mobile execution remains under validation. See [Current Status](/status/) for the canonical product state.

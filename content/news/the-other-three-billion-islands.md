@@ -8,6 +8,7 @@ draft = false
 category = "Technical"
 author = "Raffael Schneider"
 image = "/og/the-other-three-billion-islands.png"
+scene = "mobile"
 +++
 
 In April we [turned an iPhone into an Island](/news/your-phone-is-an-island/). A prompt typed in a browser was answered by a language model running on a phone across town. Since that post, one question has come up more than any other: what about Android?

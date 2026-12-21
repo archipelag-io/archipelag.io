@@ -7,6 +7,7 @@ date = 2026-12-14
 category = "Product"
 author = "Raffael Schneider"
 image = "/og/tools-for-real-files.png"
+scene = "security"
 +++
 
 Last week, six tools went live on Archipelag.io. Can it handle your actual files yet: a phone video, a podcast, a stack of PDFs? Mostly, yes. There are now 33 tools, they take files of about 4.5 MB, and every one runs only as the exact image we signed.

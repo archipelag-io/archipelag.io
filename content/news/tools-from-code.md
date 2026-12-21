@@ -7,6 +7,7 @@ date = 2026-12-15
 category = "Product"
 author = "Raffael Schneider"
 image = "/og/tools-from-code.png"
+scene = "code"
 +++
 
 Yesterday we switched on 33 tools for images, audio, video and documents. Using one from code still meant base64-encoding the file, submitting a Job, polling it and decoding the result yourself. Now it is one call.

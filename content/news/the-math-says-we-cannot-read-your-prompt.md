@@ -7,6 +7,7 @@ date = 2026-05-08
 category = "Technical"
 author = "Raffael Schneider"
 image = "/og/the-math-says-we-cannot-read-your-prompt.png"
+scene = "security"
 +++
 
 > **Editorial update, August 15, 2026:** The work below is an engineering prototype. Confidential inference remains experimental and is not a production privacy guarantee. The current security boundary is documented on the [Security page](/security/).

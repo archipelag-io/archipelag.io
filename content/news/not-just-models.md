@@ -7,6 +7,7 @@ date = 2026-12-13
 category = "Product"
 author = "Raffael Schneider"
 image = "/og/not-just-models.png"
+scene = "cargo"
 +++
 
 Can Archipelag.io do anything besides chat and images? As of this week, yes. Six tools now run on the network, on the same Islands that answer your prompts, through the same API.

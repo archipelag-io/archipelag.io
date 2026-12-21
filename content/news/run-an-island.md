@@ -7,6 +7,7 @@ date = 2026-12-05
 category = "Product"
 author = "Raffael Schneider"
 image = "/og/run-an-island.png"
+scene = "compute"
 +++
 
 If you have a Mac, a Linux machine or a Windows PC with some memory to spare, you can run an Island today and answer prompts for people nearby. Island 0.6.2 is out, and the path from install to first Job is now short and explained at every step.

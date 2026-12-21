@@ -7,6 +7,7 @@ date = 2026-12-20
 category = "Product"
 author = "Raffael Schneider"
 image = "/og/more-islands.png"
+scene = "idle"
 +++
 
 Can an ordinary computer be useful to an AI network? Yes. Archipelag.io runs on Islands, computers that people lend to the network, and it needs more of them. This week we installed an Island on clean machines, paired it, waited for approval and ran its first Job, as a new owner would. Then we fixed what got in the way.
