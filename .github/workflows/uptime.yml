@@ -1,0 +1,42 @@
+name: Uptime
+
+# Checks from outside that the platform is up. GitHub emails about a failed
+# scheduled run, so a failure is the alert. During an outage it alerts again
+# only every 3 hours.
+on:
+  schedule:
+    - cron: "4-59/10 * * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/check-platform.py
+      - .github/workflows/uptime.yml
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: uptime-${{ github.ref }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the platform
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if python3 scripts/check-platform.py; then exit 0; fi
+
+          since=$(date -u -d '3 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          alerts=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow uptime.yml --event schedule \
+            --status failure --created ">=$since" --json databaseId --jq length) || alerts=0
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$alerts" -gt 0 ]; then
+            echo "::warning::Still down; already alerted in the last 3 hours"
+            exit 0
+          fi
+          exit 1
