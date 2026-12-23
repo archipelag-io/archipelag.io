@@ -1,7 +1,7 @@
 {
   "source": "https://app.archipelag.io/api/v1/cargos",
-  "fetched_at": "2026-12-22",
-  "count": 149,
+  "fetched_at": "2026-12-23",
+  "count": 127,
   "formats": [
     {
       "key": "onnx",
@@ -17,11 +17,6 @@
       "key": "gguf",
       "label": "GGUF",
       "count": 27
-    },
-    {
-      "key": "wasm",
-      "label": "WASM",
-      "count": 22
     },
     {
       "key": "diffusers",
@@ -73,7 +68,7 @@
     {
       "key": "utility",
       "label": "Utility",
-      "count": 66
+      "count": 44
     }
   ],
   "cargos": [
@@ -1574,23 +1569,6 @@
       "added": "2026-12-14"
     },
     {
-      "slug": "wasm-base64",
-      "name": "Base64 (WASM)",
-      "description": "Encode and decode Base64 strings",
-      "runtime_type": "wasm",
-      "format": "wasm",
-      "format_icon": "WASM",
-      "format_label": "WASM",
-      "category": "utility",
-      "requirement": "64 MB RAM",
-      "gpu": false,
-      "memory_mb": 64,
-      "price": 0.01,
-      "api": "job",
-      "runnable": true,
-      "added": null
-    },
-    {
       "slug": "format-code",
       "name": "Code Formatter",
       "description": "Format source code: Python, SQL, JavaScript, TypeScript, JSON, HTML, CSS, Markdown, YAML and more",
@@ -1625,57 +1603,6 @@
       "added": null
     },
     {
-      "slug": "wasm-compress",
-      "name": "Compress (WASM)",
-      "description": "Compress and decompress data (gzip, zstd, brotli)",
-      "runtime_type": "wasm",
-      "format": "wasm",
-      "format_icon": "WASM",
-      "format_label": "WASM",
-      "category": "utility",
-      "requirement": "64 MB RAM",
-      "gpu": false,
-      "memory_mb": 64,
-      "price": 0.01,
-      "api": "job",
-      "runnable": true,
-      "added": null
-    },
-    {
-      "slug": "wasm-cron",
-      "name": "Cron Parser (WASM)",
-      "description": "Parse and evaluate cron expressions",
-      "runtime_type": "wasm",
-      "format": "wasm",
-      "format_icon": "WASM",
-      "format_label": "WASM",
-      "category": "utility",
-      "requirement": "64 MB RAM",
-      "gpu": false,
-      "memory_mb": 64,
-      "price": 0.01,
-      "api": "job",
-      "runnable": true,
-      "added": null
-    },
-    {
-      "slug": "wasm-csv",
-      "name": "CSV Parser (WASM)",
-      "description": "Parse and transform CSV data",
-      "runtime_type": "wasm",
-      "format": "wasm",
-      "format_icon": "WASM",
-      "format_label": "WASM",
-      "category": "utility",
-      "requirement": "64 MB RAM",
-      "gpu": false,
-      "memory_mb": 64,
-      "price": 0.01,
-      "api": "job",
-      "runnable": true,
-      "added": null
-    },
-    {
       "slug": "docx-extract",
       "name": "DOCX Extract",
       "description": "Extract text and metadata from DOCX files",
@@ -1691,23 +1618,6 @@
       "api": "job",
       "runnable": true,
       "added": "2026-12-14"
-    },
-    {
-      "slug": "wasm-echo",
-      "name": "Echo (WASM)",
-      "description": "Simple echo workload for testing WASM runtime",
-      "runtime_type": "wasm",
-      "format": "wasm",
-      "format_icon": "WASM",
-      "format_label": "WASM",
-      "category": "utility",
-      "requirement": "64 MB RAM",
-      "gpu": false,
-      "memory_mb": 64,
-      "price": 0.01,
-      "api": "job",
-      "runnable": true,
-      "added": null
     },
     {
       "slug": "blur-face",
@@ -1742,40 +1652,6 @@
       "api": "job",
       "runnable": true,
       "added": "2026-12-14"
-    },
-    {
-      "slug": "wasm-hash",
-      "name": "Hash (WASM)",
-      "description": "Compute cryptographic hashes (SHA256, SHA512, MD5, BLAKE3)",
-      "runtime_type": "wasm",
-      "format": "wasm",
-      "format_icon": "WASM",
-      "format_label": "WASM",
-      "category": "utility",
-      "requirement": "64 MB RAM",
-      "gpu": false,
-      "memory_mb": 64,
-      "price": 0.01,
-      "api": "job",
-      "runnable": true,
-      "added": null
-    },
-    {
-      "slug": "wasm-sanitize",
-      "name": "HTML Sanitize (WASM)",
-      "description": "Sanitize HTML to prevent XSS attacks",
-      "runtime_type": "wasm",
-      "format": "wasm",
-      "format_icon": "WASM",
-      "format_label": "WASM",
-      "category": "utility",
-      "requirement": "64 MB RAM",
-      "gpu": false,
-      "memory_mb": 64,
-      "price": 0.01,
-      "api": "job",
-      "runnable": true,
-      "added": null
     },
     {
       "slug": "html-to-pdf",
@@ -1897,40 +1773,6 @@
       "added": "2026-12-12"
     },
     {
-      "slug": "wasm-json",
-      "name": "JSON Transform (WASM)",
-      "description": "Validate, format, and transform JSON (jq-like queries)",
-      "runtime_type": "wasm",
-      "format": "wasm",
-      "format_icon": "WASM",
-      "format_label": "WASM",
-      "category": "utility",
-      "requirement": "64 MB RAM",
-      "gpu": false,
-      "memory_mb": 64,
-      "price": 0.01,
-      "api": "job",
-      "runnable": true,
-      "added": null
-    },
-    {
-      "slug": "wasm-jwt",
-      "name": "JWT (WASM)",
-      "description": "Decode, validate, and inspect JWT tokens",
-      "runtime_type": "wasm",
-      "format": "wasm",
-      "format_icon": "WASM",
-      "format_label": "WASM",
-      "category": "utility",
-      "requirement": "64 MB RAM",
-      "gpu": false,
-      "memory_mb": 64,
-      "price": 0.01,
-      "api": "job",
-      "runnable": true,
-      "added": null
-    },
-    {
       "slug": "coreml-kokoro-tts",
       "name": "Kokoro TTS (CoreML)",
       "description": "On-device text-to-speech on iPhone via CoreML",
@@ -1982,23 +1824,6 @@
       "added": null
     },
     {
-      "slug": "wasm-markdown",
-      "name": "Markdown Render (WASM)",
-      "description": "Render Markdown to HTML with syntax highlighting",
-      "runtime_type": "wasm",
-      "format": "wasm",
-      "format_icon": "WASM",
-      "format_label": "WASM",
-      "category": "utility",
-      "requirement": "64 MB RAM",
-      "gpu": false,
-      "memory_mb": 64,
-      "price": 0.01,
-      "api": "job",
-      "runnable": true,
-      "added": null
-    },
-    {
       "slug": "markdown-to-pdf",
       "name": "Markdown to PDF",
       "description": "Convert Markdown to styled PDF documents",
@@ -2014,40 +1839,6 @@
       "api": "job",
       "runnable": true,
       "added": "2026-12-14"
-    },
-    {
-      "slug": "wasm-markdown-toc",
-      "name": "Markdown TOC (WASM)",
-      "description": "Generate table of contents from Markdown headings",
-      "runtime_type": "wasm",
-      "format": "wasm",
-      "format_icon": "WASM",
-      "format_label": "WASM",
-      "category": "utility",
-      "requirement": "64 MB RAM",
-      "gpu": false,
-      "memory_mb": 64,
-      "price": 0.01,
-      "api": "job",
-      "runnable": true,
-      "added": null
-    },
-    {
-      "slug": "wasm-minify",
-      "name": "Minify (WASM)",
-      "description": "Minify HTML, CSS, and JavaScript",
-      "runtime_type": "wasm",
-      "format": "wasm",
-      "format_icon": "WASM",
-      "format_label": "WASM",
-      "category": "utility",
-      "requirement": "64 MB RAM",
-      "gpu": false,
-      "memory_mb": 64,
-      "price": 0.01,
-      "api": "job",
-      "runnable": true,
-      "added": null
     },
     {
       "slug": "onnx-face",
@@ -2152,23 +1943,6 @@
       "added": "2026-12-14"
     },
     {
-      "slug": "wasm-qrcode",
-      "name": "QR Code (WASM)",
-      "description": "Generate QR codes as SVG or PNG",
-      "runtime_type": "wasm",
-      "format": "wasm",
-      "format_icon": "WASM",
-      "format_label": "WASM",
-      "category": "utility",
-      "requirement": "64 MB RAM",
-      "gpu": false,
-      "memory_mb": 64,
-      "price": 0.01,
-      "api": "job",
-      "runnable": true,
-      "added": null
-    },
-    {
       "slug": "coreml-qwen3.5-0.8b",
       "name": "Qwen3.5-0.8B (CoreML)",
       "description": "On-device LLM inference on iPhone via CoreML",
@@ -2203,40 +1977,6 @@
       "added": null
     },
     {
-      "slug": "wasm-regex",
-      "name": "Regex (WASM)",
-      "description": "Test, match, and replace with regular expressions",
-      "runtime_type": "wasm",
-      "format": "wasm",
-      "format_icon": "WASM",
-      "format_label": "WASM",
-      "category": "utility",
-      "requirement": "64 MB RAM",
-      "gpu": false,
-      "memory_mb": 64,
-      "price": 0.01,
-      "api": "job",
-      "runnable": true,
-      "added": null
-    },
-    {
-      "slug": "wasm-semver",
-      "name": "Semver (WASM)",
-      "description": "Parse, compare, and validate semantic versions",
-      "runtime_type": "wasm",
-      "format": "wasm",
-      "format_icon": "WASM",
-      "format_label": "WASM",
-      "category": "utility",
-      "requirement": "64 MB RAM",
-      "gpu": false,
-      "memory_mb": 64,
-      "price": 0.01,
-      "api": "job",
-      "runnable": true,
-      "added": null
-    },
-    {
       "slug": "colorize",
       "name": "Sepia Tint",
       "description": "Give grayscale images a warm sepia tint (a fixed colour mapping, not AI colorization)",
@@ -2252,23 +1992,6 @@
       "api": "job",
       "runnable": true,
       "added": "2026-12-14"
-    },
-    {
-      "slug": "wasm-slug",
-      "name": "Slug (WASM)",
-      "description": "Generate URL-safe slugs from text",
-      "runtime_type": "wasm",
-      "format": "wasm",
-      "format_icon": "WASM",
-      "format_label": "WASM",
-      "category": "utility",
-      "requirement": "64 MB RAM",
-      "gpu": false,
-      "memory_mb": 64,
-      "price": 0.01,
-      "api": "job",
-      "runnable": true,
-      "added": null
     },
     {
       "slug": "crop-smart",
@@ -2320,91 +2043,6 @@
       "api": "job",
       "runnable": true,
       "added": "2026-12-13"
-    },
-    {
-      "slug": "wasm-highlight",
-      "name": "Syntax Highlight (WASM)",
-      "description": "Syntax-highlight source code to HTML",
-      "runtime_type": "wasm",
-      "format": "wasm",
-      "format_icon": "WASM",
-      "format_label": "WASM",
-      "category": "utility",
-      "requirement": "64 MB RAM",
-      "gpu": false,
-      "memory_mb": 64,
-      "price": 0.01,
-      "api": "job",
-      "runnable": true,
-      "added": null
-    },
-    {
-      "slug": "wasm-diff",
-      "name": "Text Diff (WASM)",
-      "description": "Compute unified diffs between texts",
-      "runtime_type": "wasm",
-      "format": "wasm",
-      "format_icon": "WASM",
-      "format_label": "WASM",
-      "category": "utility",
-      "requirement": "64 MB RAM",
-      "gpu": false,
-      "memory_mb": 64,
-      "price": 0.01,
-      "api": "job",
-      "runnable": true,
-      "added": null
-    },
-    {
-      "slug": "wasm-toml",
-      "name": "TOML Parser (WASM)",
-      "description": "Parse and convert TOML to JSON",
-      "runtime_type": "wasm",
-      "format": "wasm",
-      "format_icon": "WASM",
-      "format_label": "WASM",
-      "category": "utility",
-      "requirement": "64 MB RAM",
-      "gpu": false,
-      "memory_mb": 64,
-      "price": 0.01,
-      "api": "job",
-      "runnable": true,
-      "added": null
-    },
-    {
-      "slug": "wasm-url",
-      "name": "URL Parser (WASM)",
-      "description": "Parse, validate, and manipulate URLs",
-      "runtime_type": "wasm",
-      "format": "wasm",
-      "format_icon": "WASM",
-      "format_label": "WASM",
-      "category": "utility",
-      "requirement": "64 MB RAM",
-      "gpu": false,
-      "memory_mb": 64,
-      "price": 0.01,
-      "api": "job",
-      "runnable": true,
-      "added": null
-    },
-    {
-      "slug": "wasm-uuid",
-      "name": "UUID (WASM)",
-      "description": "Generate and validate UUIDs (v4, v5, v7)",
-      "runtime_type": "wasm",
-      "format": "wasm",
-      "format_icon": "WASM",
-      "format_label": "WASM",
-      "category": "utility",
-      "requirement": "64 MB RAM",
-      "gpu": false,
-      "memory_mb": 64,
-      "price": 0.01,
-      "api": "job",
-      "runnable": true,
-      "added": null
     },
     {
       "slug": "video-clip",
@@ -2592,23 +2230,6 @@
       "api": "job",
       "runnable": true,
       "added": "2026-12-14"
-    },
-    {
-      "slug": "wasm-yaml",
-      "name": "YAML Parser (WASM)",
-      "description": "Parse and convert YAML to JSON",
-      "runtime_type": "wasm",
-      "format": "wasm",
-      "format_icon": "WASM",
-      "format_label": "WASM",
-      "category": "utility",
-      "requirement": "64 MB RAM",
-      "gpu": false,
-      "memory_mb": 64,
-      "price": 0.01,
-      "api": "job",
-      "runnable": true,
-      "added": null
     }
   ]
 }
