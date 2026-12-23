@@ -1,12 +1,19 @@
+<a href="https://archipelag.io">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
+    <img src=".github/assets/banner-light.png" alt="Archipelag.io banner: the website.">
+  </picture>
+</a>
+
 <p align="center">
   <a href="https://archipelag.io"><img src="https://img.shields.io/website?url=https%3A%2F%2Farchipelag.io&label=archipelag.io" alt="Website"></a>
   <a href="https://github.com/archipelag-io/archipelag.io/blob/main/LICENSE"><img src="https://img.shields.io/github/license/archipelag-io/archipelag.io" alt="License"></a>
   <a href="https://www.getzola.org/"><img src="https://img.shields.io/badge/Built_with-Zola-blue" alt="Built with Zola"></a>
 </p>
 
-# Archipelag.io Website
-
 Marketing website for [archipelag.io](https://archipelag.io), built with [Zola](https://www.getzola.org/) static site generator.
+
+<p align="center"><a href="https://archipelag.io"><img src=".github/assets/home.png" alt="The archipelag.io home page: Compute, closer to you, over a map of islands." width="760"></a></p>
 
 ## Quick Start
 
@@ -37,9 +44,9 @@ website/
 │   ├── pricing.md          # Pricing page
 │   ├── about.md            # About page
 │   ├── contact.md          # Contact page
-│   └── blog/               # Blog section
-│       ├── _index.md       # Blog listing config
-│       └── *.md            # Blog posts
+│   └── news/               # News section
+│       ├── _index.md       # News listing config
+│       └── *.md            # News posts
 │
 ├── templates/               # Tera HTML templates
 │   ├── index.html          # Homepage
@@ -80,17 +87,17 @@ website/
 | `/pricing` | `pricing.html` | Credit packages, usage rates, host earnings |
 | `/about` | `page.html` | Mission, team, roadmap |
 | `/contact` | `page.html` | Contact information |
-| `/blog` | `blog.html` | Blog post listing |
-| `/blog/*` | `blog-post.html` | Individual blog posts |
+| `/news` | `news.html` | News listing |
+| `/news/*` | `blog-post.html` | Individual news posts |
 
 ## Design System
 
 ### Typography
 
 - **Brand font**: Satoshi (headings, navigation, buttons)
-- **Body font**: iA Writer Quattro S (content, prose)
+- **Body and code font**: IBM Plex Mono
 
-Both fonts are loaded from CDN with `font-display: swap`.
+Both fonts are served from `static/fonts/`.
 
 ### Colors
 
@@ -113,7 +120,7 @@ Stone-based neutral palette with teal accent:
 
 ### Dark Mode
 
-Activated via `.dark` class on `<html>`. Theme preference stored in `localStorage`. Each template includes inline JS to prevent flash of wrong theme.
+Dark is the base style; the `.light` class on `<html>` switches to light. Theme preference stored in `localStorage`. Each template includes inline JS to prevent flash of wrong theme.
 
 ### Spacing Scale
 
@@ -191,9 +198,9 @@ app_base_url = "https://app.archipelag.io"
 twitter = "@archipelagio"
 ```
 
-### Adding a Blog Post
+### Adding a News Post
 
-Create `content/blog/my-post.md`:
+Create `content/news/my-post.md`:
 
 ```markdown
 +++
