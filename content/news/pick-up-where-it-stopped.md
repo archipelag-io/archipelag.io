@@ -1,7 +1,7 @@
 +++
 title = "Answers That Pick Up Where They Stopped"
 description = "Chat answers can now be four times as long. One that runs out of room continues from its last word, and a reload no longer loses it. Also new: 20 small tools that answer in about a second."
-date = 2026-12-23
+date = 2026-12-24
 
 [extra]
 category = "Product"
