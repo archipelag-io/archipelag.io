@@ -35,6 +35,21 @@
     state.category = params.get('use') || 'all';
     state.fits = params.get('fits') || '';
     state.sort = params.get('sort') || '';
+
+    // Names from before the page took the registry's categories, still in links
+    if (state.category === 'llm') {
+      state.category = 'all';
+      if (state.format === 'all') state.format = 'gguf';
+    } else if (state.category === 'text') {
+      state.category = 'nlp';
+    } else if (state.category === 'image') {
+      state.category = 'generative';
+    }
+    // A category without a button would show an empty list
+    var known = Array.prototype.some.call(categoryBtns, function (b) {
+      return b.dataset.filterCategory === state.category;
+    });
+    if (!known) state.category = 'all';
   }
 
   function writeUrl() {
@@ -115,7 +130,7 @@
       lines.push('  -H "Content-Type: application/json" \\');
       lines.push("  -d '{\"model\": \"" + slug + "\", \"messages\": [{\"role\": \"user\", \"content\": \"Hello!\"}]}'");
     } else {
-      var input = row.dataset.category === 'image' ? '{"prompt": "a lighthouse on a small island at dusk"}' : '{}';
+      var input = row.dataset.format === 'diffusers' ? '{"prompt": "a lighthouse on a small island at dusk"}' : '{}';
       lines.push('# Input fields depend on the Cargo; its page in the app lists them.');
       lines.push('curl ' + API_BASE + '/jobs \\');
       lines.push('  -H "Authorization: Bearer $ARCHIPELAG_API_KEY" \\');
