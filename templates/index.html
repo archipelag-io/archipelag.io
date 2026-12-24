@@ -284,7 +284,7 @@
 
         <!-- The network today: numbers from the catalog snapshot in data/cargos.json -->
         {%- set catalog = load_data(path="data/cargos.json") %}
-        {%- set llm = catalog.categories | filter(attribute="key", value="llm") | first %}
+        {%- set llm = catalog.formats | filter(attribute="key", value="gguf") | first %}
         {%- set tools = catalog.formats | filter(attribute="key", value="containers") | first %}
         <section class="network-today" aria-labelledby="network-today-title">
             <div class="container">

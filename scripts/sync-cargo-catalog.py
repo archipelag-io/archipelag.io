@@ -21,14 +21,18 @@ from pathlib import Path
 DEFAULT_BASE_URL = "https://app.archipelag.io"
 OUTPUT = Path(__file__).resolve().parent.parent / "data" / "cargos.json"
 
-# Use-case groups understood by GET /api/v1/cargos?category=, with page labels
+# The Cargo Registry's categories, as GET /api/v1/cargos?category= names them,
+# with the registry's labels. A Cargo that is in none of them is "other".
 CATEGORIES = {
-    "llm": "Language models",
-    "image": "Image",
-    "audio": "Audio",
+    "generative": "Generative",
+    "nlp": "NLP",
     "vision": "Vision",
-    "text": "Text",
-    "utility": "Utility",
+    "audio": "Audio",
+    "image-tools": "Image tools",
+    "video": "Video",
+    "document": "Documents",
+    "developer": "Developer tools",
+    "other": "Other",
 }
 
 # Coordinator runtime_type -> filter key, short icon label, sidebar label
@@ -82,6 +86,8 @@ def size_label(mb):
 def build(base_url):
     category_of = {}
     for category in CATEGORIES:
+        if category == "other":
+            continue
         for cargo in fetch(base_url, f"?category={category}"):
             category_of.setdefault(cargo["slug"], category)
 
@@ -99,7 +105,7 @@ def build(base_url):
             "format": fmt,
             "format_icon": icon,
             "format_label": label,
-            "category": category_of.get(cargo["slug"], "utility"),
+            "category": category_of.get(cargo["slug"], "other"),
             "requirement": f"{vram} VRAM" if vram else (f"{ram} RAM" if ram else None),
             "gpu": bool(cargo.get("required_vram_mb")),
             # Memory the Island needs, in MB: VRAM for GPU Cargos, RAM otherwise.
@@ -113,7 +119,8 @@ def build(base_url):
         })
 
     order = list(CATEGORIES)
-    cargos.sort(key=lambda c: (order.index(c["category"]), c["name"].lower()))
+    # Language models first, they are what most visitors look for
+    cargos.sort(key=lambda c: (order.index(c["category"]), c["api"] != "chat", c["name"].lower()))
     return cargos
 
 

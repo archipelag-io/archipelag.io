@@ -128,7 +128,7 @@
                 <div class="cargo-sidebar-section">
                     <div class="cargo-sidebar-heading">Use case</div>
                     <div class="cargo-sidebar-options">
-                        <button class="cargo-sidebar-btn active" data-filter-category="all">All</button>
+                        <button class="cargo-sidebar-btn active" data-filter-category="all">All<span class="cargo-sidebar-count">{{ catalog.count }}</span></button>
                         {%- for c in catalog.categories %}
                         <button class="cargo-sidebar-btn" data-filter-category="{{ c.key }}">{{ c.label }}<span class="cargo-sidebar-count">{{ c.count }}</span></button>
                         {%- endfor %}
@@ -176,7 +176,7 @@
                 <div class="cargo-list" id="cargo-grid">
                     {%- for c in catalog.cargos %}
                     {%- set runnable = c.runnable | default(value=true) %}
-                    <article class="cargo-row" id="{{ c.slug }}" data-index="{{ loop.index0 }}" data-slug="{{ c.slug }}" data-name="{{ c.name }}" data-format="{{ c.format }}" data-category="{{ c.category }}" data-memory="{{ c.memory_mb }}" data-added="{{ c.added | default(value='') }}" data-api="{{ c.api }}" data-maintainer="official" data-search="{{ c.name | lower }} {{ c.slug }} {{ c.description | lower }} {{ c.format_label | lower }} {{ c.category }}">
+                    <article class="cargo-row" id="{{ c.slug }}" data-index="{{ loop.index0 }}" data-slug="{{ c.slug }}" data-name="{{ c.name }}" data-format="{{ c.format }}" data-category="{{ c.category }}" data-memory="{{ c.memory_mb }}" data-added="{{ c.added | default(value='') }}" data-api="{{ c.api }}" data-maintainer="official" data-search="{{ c.name | lower }} {{ c.slug }} {{ c.description | lower }} {{ c.format_label | lower }} {{ c.category }}{% if c.api == 'chat' %} llm language model{% endif %}">
                         <button type="button" class="cargo-row-head" aria-expanded="false" aria-controls="cargo-detail-{{ c.slug }}">
                             <span class="cargo-row-icon icon-{{ c.format }}" aria-hidden="true">{{ c.format_icon }}</span>
                             <span class="cargo-row-content">
