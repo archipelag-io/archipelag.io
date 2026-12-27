@@ -4,7 +4,7 @@ description = "How Archipelag.io collects, uses, and protects your personal info
 date = 2026-01-26
 +++
 
-*Last updated: March 15, 2026*
+*Last updated: December 27, 2026*
 
 This Privacy Policy describes how Archipelag.io ("we", "us", or "our") collects, uses, and shares information about you when you use our website, platform, and services (collectively, the "Services").
 
@@ -20,6 +20,7 @@ This Privacy Policy describes how Archipelag.io ("we", "us", or "our") collects,
 ### Information Collected Automatically
 
 - **Usage Data**: We collect information about how you use our Services, including API calls, Cargo types, and timestamps.
+- **Chats and Jobs**: We store your chats, and what you send to a Cargo and what it returns: prompts, answers and files.
 - **Device Information**: We collect information about the device you use to access our Services, including browser type, operating system, and device identifiers.
 - **Log Data**: Our servers automatically record information including your IP address, access times, and pages viewed.
 - **Cookies**: We use essential cookies to maintain your session and preferences. We do not use third-party tracking cookies.
@@ -90,6 +91,9 @@ We implement appropriate technical and organizational measures to protect your i
 ## Data Retention
 
 - **Account Data**: Retained while your account is active, then deleted within 30 days of account closure
+- **Chats**: Retained until you delete them. Deleting a chat also deletes its prompts and answers from the Jobs behind it.
+- **Job Inputs and Outputs**: Deleted 30 days after the Job ended, or with the chat it belongs to. This includes Jobs submitted through the API.
+- **Job Records**: The record of a Job without its contents (such as Cargo, times, number of tokens, status and error message) is retained for statistics.
 - **Usage Logs**: Retained for 90 days for operational purposes
 - **Payment Records**: Phase 2 does not create credit-purchase or Island-payout records. Records from any future paid service would be retained as required by applicable law.
 - **Support Communications**: Retained for 2 years after resolution
