@@ -94,7 +94,7 @@ We implement appropriate technical and organizational measures to protect your i
 - **Chats**: Retained until you delete them. Deleting a chat also deletes its prompts and answers from the Jobs behind it.
 - **Job Inputs and Outputs**: Deleted 30 days after the Job ended, or with the chat it belongs to. This includes Jobs submitted through the API.
 - **Job Records**: The record of a Job without its contents (such as Cargo, times, number of tokens, status and error message) is retained for statistics.
-- **Backups**: Encrypted copies of our database are deleted after about 7 days, and after 8 days at the latest. Data that you delete, such as a chat, stays in them until then. We use them only to restore the service after a failure.
+- **Backups**: Encrypted copies of our database are deleted after 7 days, usually within one more day. Data that you delete, such as a chat, stays in them until then. We use them only to restore the service after a failure.
 - **Usage Logs**: Retained for 90 days for operational purposes
 - **Payment Records**: Phase 2 does not create credit-purchase or Island-payout records. Records from any future paid service would be retained as required by applicable law.
 - **Support Communications**: Retained for 2 years after resolution
