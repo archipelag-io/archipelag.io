@@ -4,7 +4,7 @@ description = "How Archipelag.io collects, uses, and protects your personal info
 date = 2026-01-26
 +++
 
-*Last updated: December 27, 2026*
+*Last updated: December 28, 2026*
 
 This Privacy Policy describes how Archipelag.io ("we", "us", or "our") collects, uses, and shares information about you when you use our website, platform, and services (collectively, the "Services").
 
@@ -64,7 +64,7 @@ We do not sell your personal information. We share information only in these cir
 
 ### With Service Providers
 - **Stripe**: Identity or payment services when a feature explicitly requires them
-- **Cloud infrastructure**: Hosting and data storage (EU-based)
+- **Cloud infrastructure**: Hosting, data storage and encrypted backups (EU-based)
 - **Email services**: Transactional email delivery
 
 ### With Islands
@@ -94,6 +94,7 @@ We implement appropriate technical and organizational measures to protect your i
 - **Chats**: Retained until you delete them. Deleting a chat also deletes its prompts and answers from the Jobs behind it.
 - **Job Inputs and Outputs**: Deleted 30 days after the Job ended, or with the chat it belongs to. This includes Jobs submitted through the API.
 - **Job Records**: The record of a Job without its contents (such as Cargo, times, number of tokens, status and error message) is retained for statistics.
+- **Backups**: Encrypted copies of our database are deleted after 7 days, usually within one more day. Data that you delete, such as a chat, stays in them until then. We use them only to restore the service after a failure.
 - **Usage Logs**: Retained for 90 days for operational purposes
 - **Payment Records**: Phase 2 does not create credit-purchase or Island-payout records. Records from any future paid service would be retained as required by applicable law.
 - **Support Communications**: Retained for 2 years after resolution
