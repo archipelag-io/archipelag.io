@@ -4,7 +4,7 @@ description = "How Archipelag.io collects, uses, and protects your personal info
 date = 2026-01-26
 +++
 
-*Last updated: December 28, 2026*
+*Last updated: December 29, 2026*
 
 This Privacy Policy describes how Archipelag.io ("we", "us", or "our") collects, uses, and shares information about you when you use our website, platform, and services (collectively, the "Services").
 
@@ -20,7 +20,7 @@ This Privacy Policy describes how Archipelag.io ("we", "us", or "our") collects,
 ### Information Collected Automatically
 
 - **Usage Data**: We collect information about how you use our Services, including API calls, Cargo types, and timestamps.
-- **Chats and Jobs**: We store your chats, and what you send to a Cargo and what it returns: prompts, answers and files.
+- **Chats and Jobs**: We store your chats, and what you send to a Cargo and what it returns: prompts, answers and files. This includes files that you add to a chat and files that a tool makes there.
 - **Device Information**: We collect information about the device you use to access our Services, including browser type, operating system, and device identifiers.
 - **Log Data**: Our servers automatically record information including your IP address, access times, and pages viewed.
 - **Cookies**: We use essential cookies to maintain your session and preferences. We do not use third-party tracking cookies.
@@ -69,6 +69,7 @@ We do not sell your personal information. We share information only in these cir
 
 ### With Islands
 - The selected Island receives the Job data needed to execute its Cargo. In standard execution mode, that data is available to the Island's execution environment while the Job runs.
+- When a tool works on a file in your chat, the Island that runs the tool receives the contents of that file. The Island that runs the model receives the names, types and sizes of the chat's files, and the text that was read from them. Don't add files with confidential content.
 - Islands do not receive your identity, account details, or payment information
 - Geographic routing data is approximate (city-level) only
 
@@ -92,9 +93,10 @@ We implement appropriate technical and organizational measures to protect your i
 
 - **Account Data**: Retained while your account is active, then deleted within 30 days of account closure
 - **Chats**: Retained until you delete them. Deleting a chat also deletes its prompts and answers from the Jobs behind it.
+- **Files in Chats**: Files that you add to a chat, and files that a tool makes there, are deleted after 24 hours. You can delete them earlier, one by one or with the chat. Copies on their way to or from an Island are deleted within an hour. Text that was read from a file is part of the chat and stays until you delete the chat. The name, type and size of a file also stay with the chat.
 - **Job Inputs and Outputs**: Deleted 30 days after the Job ended, or with the chat it belongs to. This includes Jobs submitted through the API.
 - **Job Records**: The record of a Job without its contents (such as Cargo, times, number of tokens, status and error message) is retained for statistics.
-- **Backups**: Encrypted copies of our database are deleted after 7 days, usually within one more day. Data that you delete, such as a chat, stays in them until then. We use them only to restore the service after a failure.
+- **Backups**: Encrypted copies of our database are deleted after 7 days, usually within one more day. Data that you delete, such as a chat, stays in them until then. The contents of files in chats are never part of them. We use them only to restore the service after a failure.
 - **Usage Logs**: Retained for 90 days for operational purposes
 - **Payment Records**: Phase 2 does not create credit-purchase or Island-payout records. Records from any future paid service would be retained as required by applicable law.
 - **Support Communications**: Retained for 2 years after resolution
